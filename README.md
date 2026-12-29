@@ -64,6 +64,10 @@ npm run dev       # http://localhost:4321
 npm run build     # output in dist/
 ```
 
+## License
+
+The code is released under the [MIT License](LICENSE). The bundled fonts, IBM Plex Mono and PT Serif, are under the [SIL Open Font License 1.1](https://openfontlicense.org).
+
 ---
 
 Some escape links may be affiliate links that help keep this site running. Alternatives are chosen on merit, not commission.
