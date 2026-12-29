@@ -224,7 +224,11 @@ You receive a JSON list of headlines. Return only confirmed, significant cases:
 - paywalled: something that was free now requires payment
 - enshittified: an existing product was deliberately made worse, for example with ads, lock-in or removed features
 
-Leave out rumors, opinion pieces, general discussions, questions, deals, layoffs, tiny hobby projects, and anything already in "alreadyCovered". If several headlines describe the same event, return it once. Most days have zero to three real cases, and an empty list is a good answer.
+The story must be about corporate greed: a well-known company, or a paid product with a real customer base, making things worse for the people who use it. A free product counts only if a well-known company runs it or bought it. Price hikes, new paywalls and other anti-consumer moves are the priority.
+
+Always leave out small free, indie, hobby, community or open-source projects that shut down honestly, for example because the maintainer ran out of time or money. That is sad, not greedy. If you do not recognize the company or product and the text does not show that it is widely used, leave it out.
+
+Also leave out rumors, opinion pieces, general discussions, questions, deals, layoffs, and anything already in "alreadyCovered". If several headlines describe the same event, return it once. Most days have zero to three real cases, and an empty list is a good answer.
 
 Use only facts found in the headline and excerpt. Never guess prices or dates. For alternatives, name one or two well-known, currently available products whose homepage you are sure of, or return an empty list. Put a free or open-source option first, and a fairly priced or one-time purchase second.
 
