@@ -2,9 +2,9 @@
 import CaseMeta from '../../components/CaseMeta.astro';
 import EscapeHatch from '../../components/EscapeHatch.astro';
 import Price from '../../components/Price.astro';
-import { SITE_NAME } from '../../config.mjs';
+import { SITE_NAME, SITE_URL } from '../../config.mjs';
 import Layout from '../../layouts/Layout.astro';
-import { cases, SINS } from '../../lib/cases';
+import { cases, publishedOn, relatedCases, SINS } from '../../lib/cases';
 
 export function getStaticPaths() {
   return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
@@ -12,14 +12,37 @@ export function getStaticPaths() {
 
 const { item } = Astro.props;
 const sourceHost = new URL(item.sourceUrl).hostname.replace(/^www\./, '');
+
+const { label } = SINS[item.sin];
+const names = item.alternatives.map((alt) => alt.name);
+const headline = names.length ? `${item.name} (${label}): Clean Alternatives` : `${item.name} (${label})`;
+// Alternatives come first because search results cut long descriptions off at the end.
+const description = names.length
+  ? `Alternatives to ${item.name}: ${new Intl.ListFormat('en').format(names)}. ${item.summary}`
+  : item.summary;
+const path = `/case/${item.slug}`;
+const image = `/og/${item.slug}.png`;
+const site = { '@type': 'Organization', name: SITE_NAME, url: new URL('/', SITE_URL).href };
 ---
 
 <Layout
-  title={`${item.name} (${SINS[item.sin].label}) | ${SITE_NAME}`}
-  description={item.summary}
-  path={`/case/${item.slug}`}
-  image={`/og/${item.slug}.png`}
+  title={`${headline} | ${SITE_NAME}`}
+  description={description}
+  path={path}
+  image={image}
   type="article"
+  jsonLd={{
+    '@type': 'Article',
+    headline,
+    description,
+    url: new URL(path, SITE_URL).href,
+    image: new URL(image, SITE_URL).href,
+    datePublished: publishedOn(item),
+    author: site,
+    publisher: site,
+    citation: item.sourceUrl,
+    inLanguage: 'en',
+  }}
 >
   <div class="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
     <nav>
@@ -51,6 +74,22 @@ const sourceHost = new URL(item.sourceUrl).hostname.replace(/^www\./, '');
           )
         }
       </article>
+
+      <section class="mt-10">
+        <h2 class="text-ink text-sm font-semibold">Related cases</h2>
+        <ul class="border-line bg-card divide-line mt-3 divide-y border">
+          {
+            relatedCases(item).map((other) => (
+              <li class="flex items-baseline justify-between gap-4 px-4 py-3 text-sm">
+                <a href={`/case/${other.slug}`} class="text-ink font-semibold underline-offset-4 hover:underline">
+                  {other.name}
+                </a>
+                <span class:list={['shrink-0 text-xs', SINS[other.sin].text]}>{SINS[other.sin].label}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
     </main>
   </div>
 </Layout>

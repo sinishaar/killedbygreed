@@ -5,6 +5,9 @@ export const GITHUB_REPO = process.env.GITHUB_REPO || 'https://github.com/sinish
 /** False until GITHUB_REPO above is filled in. */
 export const HAS_REPO = !GITHUB_REPO.includes('YOUR-');
 
+/** No page can have been published before this day. */
+export const LAUNCH_DATE = '2026-12-29';
+
 export const SITE_NAME = 'Killed by Greed';
 export const TAGLINE =
   'Tracking products killed, paywalled, price-gouged, or enshittified — and where to escape.';

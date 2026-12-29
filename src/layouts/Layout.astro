@@ -9,9 +9,11 @@ interface Props {
   path: string;
   image: string;
   type?: 'website' | 'article';
+  /** Structured data for search engines, without @context. */
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description, path, image, type = 'website' } = Astro.props;
+const { title, description, path, image, type = 'website', jsonLd } = Astro.props;
 const url = new URL(path, SITE_URL).href;
 const imageUrl = new URL(image, SITE_URL).href;
 ---
@@ -41,6 +43,15 @@ const imageUrl = new URL(image, SITE_URL).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
+    {
+      jsonLd && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify({ '@context': 'https://schema.org', ...jsonLd }).replaceAll('<', '\\u003c')}
+        />
+      )
+    }
   </head>
   <body class="bg-page text-body flex min-h-dvh flex-col antialiased">
     <div class="flex-1"><slot /></div>

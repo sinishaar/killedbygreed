@@ -1,6 +1,7 @@
 import { execSync } from 'node:child_process';
 import { statSync } from 'node:fs';
 import data from '../data/cases.json';
+import { LAUNCH_DATE } from '../config.mjs';
 import { validateCase } from '../data/schema.mjs';
 
 export type Sin = 'killed' | 'price-hike' | 'paywalled' | 'enshittified';
@@ -44,6 +45,15 @@ if (problems.length) throw new Error(`Invalid src/data/cases.json\n  ${problems.
 /** All cases, newest first. */
 export const cases = (data as Case[]).toSorted((a, b) => b.date.localeCompare(a.date));
 
+/** Other cases from the same category, then from the same sin if the category is too small. */
+export function relatedCases(item: Case, count = 3): Case[] {
+  // Starting after the current case spreads the links evenly instead of always pointing at the newest ones.
+  const index = cases.findIndex(({ slug }) => slug === item.slug);
+  const others = [...cases.slice(index + 1), ...cases.slice(0, index)];
+  const rank = (other: Case) => (other.category === item.category ? 0 : other.sin === item.sin ? 1 : 2);
+  return others.toSorted((a, b) => rank(a) - rank(b)).slice(0, count);
+}
+
 /** Date of the last commit that touched cases.json; file date when there is no git history. */
 export function lastUpdated(): string {
   const file = 'src/data/cases.json';
@@ -53,3 +63,11 @@ export function lastUpdated(): string {
   } catch {}
   return statSync(file).mtime.toISOString().slice(0, 10);
 }
+
+const updated = lastUpdated();
+
+/**
+ * When the page went live, which is not the same as when the product died.
+ * Uses the case date, but never before the site launched or after the last update.
+ */
+export const publishedOn = (item: Case) => [LAUNCH_DATE, item.date, updated].sort()[1];
