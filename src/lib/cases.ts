@@ -25,6 +25,8 @@ export interface Case {
   priceBefore?: string;
   priceAfter?: string;
   summary: string;
+  /** Longer story for the case page only. Paragraphs are separated by a blank line. */
+  details?: string;
   sourceUrl: string;
   alternatives: Alternative[];
 }

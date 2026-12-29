@@ -20,6 +20,7 @@ const headline = names.length ? `${item.name} (${label}): Clean Alternatives` : 
 const description = names.length
   ? `Alternatives to ${item.name}: ${new Intl.ListFormat('en').format(names)}. ${item.summary}`
   : item.summary;
+const story = item.details?.trim().split(/\n\s*\n/) ?? [];
 const path = `/case/${item.slug}`;
 const image = `/og/${item.slug}.png`;
 const site = { '@type': 'Organization', name: SITE_NAME, url: new URL('/', SITE_URL).href };
@@ -59,6 +60,14 @@ const site = { '@type': 'Organization', name: SITE_NAME, url: new URL('/', SITE_
           <p class="text-muted mt-2">{item.company}</p>
           <div class="mt-5 empty:hidden"><Price item={item} /></div>
           <p class="text-ink mt-6 font-serif text-lg leading-relaxed">{item.summary}</p>
+          {
+            story.length > 0 && (
+              <section class="mt-10">
+                <h2 class="text-ink text-sm font-semibold">The Full Story</h2>
+                {story.map((paragraph) => <p class="mt-4 text-base leading-relaxed">{paragraph}</p>)}
+              </section>
+            )
+          }
           <p class="mt-6 text-sm">
             <a href={item.sourceUrl} target="_blank" rel="noopener" class="hover:text-ink underline underline-offset-4">
               Source: {sourceHost} ↗︎

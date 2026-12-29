@@ -19,7 +19,7 @@ export function validateCase(item) {
 
   check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.slug), 'slug must be lowercase and url-safe');
   for (const key of ['name', 'company', 'summary']) check(isText(item[key]), `${key} is required`);
-  for (const key of ['priceBefore', 'priceAfter']) {
+  for (const key of ['priceBefore', 'priceAfter', 'details']) {
     check(item[key] === undefined || isText(item[key]), `${key} must be text or left out`);
   }
   check(CATEGORIES.includes(item.category), `category must be one of: ${CATEGORIES.join(', ')}`);

@@ -114,6 +114,7 @@
         <label class="w3">Cena pre (opciono)<input name="priceBefore" placeholder="$9.99/mo"></label>
         <label class="w3">Cena posle (opciono)<input name="priceAfter" placeholder="$19.99/mo ili Discontinued"></label>
         <label class="w6">Opis, 1-2 rečenice na engleskom<textarea name="summary"></textarea></label>
+        <label class="w6">Full Story / Details (opciono, samo za /case/ stranu)<textarea name="details" rows="12" placeholder="Pasuse razdvoji praznim redom"></textarea></label>
         <label class="w6">Link ka izvoru<input name="sourceUrl" type="url" placeholder="https://"></label>
       </div>
       <fieldset>
@@ -165,7 +166,7 @@
 <script>
   const $ = (id) => document.getElementById(id);
   const form = $('form');
-  const FIELDS = ['name', 'company', 'slug', 'sin', 'category', 'date', 'priceBefore', 'priceAfter', 'summary', 'sourceUrl'];
+  const FIELDS = ['name', 'company', 'slug', 'sin', 'category', 'date', 'priceBefore', 'priceAfter', 'summary', 'details', 'sourceUrl'];
   let cases = [];
   let editing = null; // slug of the case being edited, null for a new one
   let autoSlug = true;

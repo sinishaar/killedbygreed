@@ -51,6 +51,7 @@ function clean(input) {
     .filter((alt) => alt.name || alt.note || alt.url);
   const priceBefore = text(input?.priceBefore);
   const priceAfter = text(input?.priceAfter);
+  const details = text(input?.details);
   return {
     slug: text(input?.slug),
     name: text(input?.name),
@@ -61,6 +62,7 @@ function clean(input) {
     ...(priceBefore && { priceBefore }),
     ...(priceAfter && { priceAfter }),
     summary: text(input?.summary),
+    ...(details && { details }),
     sourceUrl: text(input?.sourceUrl),
     alternatives,
   };

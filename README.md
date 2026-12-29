@@ -29,6 +29,8 @@ npm run build     # output in dist/
 
 Run `npm run admin`, or edit `src/data/cases.json` by hand, then commit and push. The build checks every entry and stops with a clear message if something is wrong. The allowed categories, sins, and tags are in `src/data/schema.mjs`.
 
+Add an optional `details` text for a longer story. It appears only on the case page, and a blank line (`\n\n` in JSON) starts a new paragraph.
+
 List open-source and community alternatives first. Add `"sponsored": true` to an alternative only if its link is an affiliate or paid link. It then gets `rel="sponsored"`.
 
 ## Deploy to Cloudflare Pages
