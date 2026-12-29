@@ -5,6 +5,7 @@ import Price from '../../components/Price.astro';
 import { SITE_NAME, SITE_URL } from '../../config.mjs';
 import Layout from '../../layouts/Layout.astro';
 import { cases, publishedOn, relatedCases, SINS } from '../../lib/cases';
+import { caseSeo } from '../../lib/seo';
 
 export function getStaticPaths() {
   return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
@@ -13,13 +14,7 @@ export function getStaticPaths() {
 const { item } = Astro.props;
 const sourceHost = new URL(item.sourceUrl).hostname.replace(/^www\./, '');
 
-const { label } = SINS[item.sin];
-const names = item.alternatives.map((alt) => alt.name);
-const headline = names.length ? `${item.name} (${label}): Clean Alternatives` : `${item.name} (${label})`;
-// Alternatives come first because search results cut long descriptions off at the end.
-const description = names.length
-  ? `Alternatives to ${item.name}: ${new Intl.ListFormat('en').format(names)}. ${item.summary}`
-  : item.summary;
+const { headline, title, description } = caseSeo(item);
 const story = item.details?.trim().split(/\n\s*\n/) ?? [];
 const path = `/case/${item.slug}`;
 const image = `/og/${item.slug}.png`;
@@ -27,7 +22,7 @@ const site = { '@type': 'Organization', name: SITE_NAME, url: new URL('/', SITE_
 ---
 
 <Layout
-  title={`${headline} | ${SITE_NAME}`}
+  title={title}
   description={description}
   path={path}
   image={image}

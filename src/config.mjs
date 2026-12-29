@@ -11,4 +11,7 @@ export const LAUNCH_DATE = '2026-12-29';
 export const SITE_NAME = 'Killed by Greed';
 export const TAGLINE =
   'Tracking products killed, paywalled, price-gouged, or enshittified — and where to escape.';
+/** Shown in search results only. Keep it between 120 and 155 characters. */
+export const HOME_DESCRIPTION =
+  'An obituary for products killed, paywalled, price-hiked, or enshittified by corporate greed — with open-source and fair-priced alternatives for each.';
 export const SUBMIT_URL = `${GITHUB_REPO}/issues/new?template=submit-case.yml`;
