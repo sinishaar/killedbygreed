@@ -1,0 +1,45 @@
+---
+import type { Case } from '../lib/cases';
+import CaseMeta from './CaseMeta.astro';
+import EscapeHatch from './EscapeHatch.astro';
+import Price from './Price.astro';
+
+interface Props {
+  item: Case;
+}
+
+const { item } = Astro.props;
+const searchText = [item.name, item.company, item.summary, ...item.alternatives.map((alt) => alt.name)]
+  .join(' ')
+  .toLowerCase();
+---
+
+<li
+  data-case
+  data-sin={item.sin}
+  data-category={item.category}
+  data-search={searchText}
+  class="border-line bg-card flex flex-col border"
+>
+  <article class="flex flex-1 flex-col p-5">
+    <CaseMeta item={item} />
+    <h2 class="text-ink mt-4 font-serif text-2xl leading-tight font-bold">
+      <a href={`/case/${item.slug}`} class="underline-offset-4 hover:underline">{item.name}</a>
+    </h2>
+    <p class="text-muted mt-1 text-sm">{item.company}</p>
+    <div class="mt-3 empty:hidden"><Price item={item} /></div>
+    <p class="mt-3 text-sm leading-relaxed">{item.summary}</p>
+    <p class="text-muted mt-auto flex gap-4 pt-4 text-xs">
+      <a href={item.sourceUrl} target="_blank" rel="noopener" class="hover:text-ink underline underline-offset-4">Source ↗︎</a>
+      <a href={`/case/${item.slug}`} aria-label={`Full case: ${item.name}`} class="hover:text-ink underline underline-offset-4">Full case</a>
+    </p>
+  </article>
+  {
+    item.alternatives.length > 0 && (
+      <div class="border-escape/20 bg-escape/5 border-t p-5">
+        <h3 class="text-escape mb-3 text-xs font-semibold">Escape Hatch</h3>
+        <EscapeHatch alternatives={item.alternatives.slice(0, 2)} />
+      </div>
+    )
+  }
+</li>

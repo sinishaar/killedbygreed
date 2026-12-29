@@ -1,0 +1,82 @@
+name: Submit a Case
+description: Report a product that was killed, price-gouged, paywalled, or enshittified.
+title: '[Case] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Facts and links only. Every case needs a source we can check: an official announcement or a news article.
+  - type: input
+    id: name
+    attributes:
+      label: Product or service
+      placeholder: Skype
+    validations:
+      required: true
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      placeholder: Microsoft
+    validations:
+      required: true
+  - type: dropdown
+    id: sin
+    attributes:
+      label: What happened?
+      options:
+        - 'killed: shut down or disabled'
+        - 'price-hike: costs more than before'
+        - 'paywalled: used to be free'
+        - 'enshittified: deliberately made worse'
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - software
+        - streaming
+        - gaming
+        - hardware
+        - cloud
+        - other
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date it took effect
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: price-before
+    attributes:
+      label: Price before
+      placeholder: $9.99/mo or Free
+  - type: input
+    id: price-after
+    attributes:
+      label: Price after
+      placeholder: $19.99/mo or Discontinued
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened, in one or two sentences?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Where should people escape to?
+      description: One alternative per line, with a link and a short reason. Tell us if you are affiliated with it.
+      placeholder: 'Signal, https://signal.org, encrypted calls from a nonprofit'

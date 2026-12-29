@@ -1,0 +1,756 @@
+[
+  {
+    "slug": "disney-plus-premium",
+    "name": "Disney+ Premium",
+    "company": "Disney",
+    "category": "streaming",
+    "sin": "price-hike",
+    "date": "2026-09-23",
+    "priceBefore": "$18.99/mo",
+    "priceAfter": "$21.49/mo",
+    "summary": "Disney has now raised prices every autumn since 2022. Ad-free streaming launched at $6.99 in 2019 and costs more than three times that today.",
+    "sourceUrl": "https://www.fox5dc.com/news/disney-increase-monthly-subscription-price-disney-hulu",
+    "alternatives": [
+      {
+        "name": "Jellyfin",
+        "tag": "Self-Hosted",
+        "note": "Host your own family movie library",
+        "url": "https://jellyfin.org"
+      },
+      {
+        "name": "Hoopla",
+        "tag": "Fair Pricing",
+        "note": "Borrow family films through your library",
+        "url": "https://www.hoopladigital.com"
+      }
+    ]
+  },
+  {
+    "slug": "youtube-premium",
+    "name": "YouTube Premium",
+    "company": "Google",
+    "category": "streaming",
+    "sin": "price-hike",
+    "date": "2026-04-10",
+    "priceBefore": "$13.99/mo",
+    "priceAfter": "$15.99/mo",
+    "summary": "Google raised the price of not seeing the ads it sells. New US subscribers paid more immediately, and existing ones followed in June.",
+    "sourceUrl": "https://www.macrumors.com/2026/04/10/youtube-premium-price-increase/",
+    "alternatives": [
+      {
+        "name": "FreeTube",
+        "tag": "Open Source",
+        "note": "Private desktop YouTube player without ads",
+        "url": "https://freetubeapp.io"
+      },
+      {
+        "name": "Nebula",
+        "tag": "Fair Pricing",
+        "note": "Ad-free video platform built by creators",
+        "url": "https://nebula.tv"
+      }
+    ]
+  },
+  {
+    "slug": "netflix-standard-2026",
+    "name": "Netflix Standard",
+    "company": "Netflix",
+    "category": "streaming",
+    "sin": "price-hike",
+    "date": "2026-03-26",
+    "priceBefore": "$17.99/mo",
+    "priceAfter": "$19.99/mo",
+    "summary": "Netflix raised every US plan again, barely a year after the last round. Ad-free Standard now costs $19.99 and Premium $26.99, and even the plan with ads went up.",
+    "sourceUrl": "https://www.cbsnews.com/news/netflix-price-increase-2026-subscription-fees/",
+    "alternatives": [
+      {
+        "name": "Jellyfin",
+        "tag": "Self-Hosted",
+        "note": "Stream your own library, no monthly fee",
+        "url": "https://jellyfin.org"
+      },
+      {
+        "name": "Kanopy",
+        "tag": "Fair Pricing",
+        "note": "Ad-free films with a library card",
+        "url": "https://www.kanopy.com"
+      }
+    ]
+  },
+  {
+    "slug": "spotify-premium",
+    "name": "Spotify Premium",
+    "company": "Spotify",
+    "category": "streaming",
+    "sin": "price-hike",
+    "date": "2026-01-15",
+    "priceBefore": "$11.99/mo",
+    "priceAfter": "$12.99/mo",
+    "summary": "The third US price increase since mid-2023, after more than a decade at $9.99. Family plans went up to $21.99 at the same time.",
+    "sourceUrl": "https://www.macrumors.com/2026/01/15/spotify-increasing-subscription-prices/",
+    "alternatives": [
+      {
+        "name": "Navidrome",
+        "tag": "Open Source",
+        "note": "Stream your own music collection anywhere",
+        "url": "https://www.navidrome.org"
+      },
+      {
+        "name": "Bandcamp",
+        "tag": "One-Time Buy",
+        "note": "Buy music once and keep it",
+        "url": "https://bandcamp.com"
+      }
+    ]
+  },
+  {
+    "slug": "samsung-fridge-ads",
+    "name": "Family Hub Fridge",
+    "company": "Samsung",
+    "category": "hardware",
+    "sin": "enshittified",
+    "date": "2025-11-03",
+    "priceBefore": "Ad-free",
+    "priceAfter": "Ads on by default",
+    "summary": "Samsung used a software update to put ads on the screens of fridges that start at $1,899. Owners could opt out, but at first that also switched off the screen's widgets.",
+    "sourceUrl": "https://www.macrumors.com/2025/10/28/samsung-refrigerator-ads/",
+    "alternatives": [
+      {
+        "name": "Home Assistant",
+        "tag": "Open Source",
+        "note": "Kitchen dashboard you fully control",
+        "url": "https://www.home-assistant.io"
+      },
+      {
+        "name": "Fully Kiosk Browser",
+        "tag": "One-Time Buy",
+        "note": "Turns a spare tablet into a dashboard",
+        "url": "https://www.fully-kiosk.com"
+      }
+    ]
+  },
+  {
+    "slug": "xbox-game-pass-ultimate",
+    "name": "Xbox Game Pass Ultimate",
+    "company": "Microsoft",
+    "category": "gaming",
+    "sin": "price-hike",
+    "date": "2025-10-01",
+    "priceBefore": "$19.99/mo",
+    "priceAfter": "$29.99/mo",
+    "summary": "Microsoft raised its top Game Pass tier by 50% in one move. In April 2026 it retreated to $22.99, still above the old price and without new Call of Duty games at launch.",
+    "sourceUrl": "https://gameinformer.com/2025/10/01/xbox-game-pass-ultimate-is-getting-an-overhaul-and-a-50-percent-price-increase",
+    "alternatives": [
+      {
+        "name": "GOG",
+        "tag": "One-Time Buy",
+        "note": "Buy once, DRM-free, keep the installer",
+        "url": "https://www.gog.com"
+      },
+      {
+        "name": "itch.io",
+        "tag": "Fair Pricing",
+        "note": "Pay indie creators directly, often name-your-price",
+        "url": "https://itch.io"
+      }
+    ]
+  },
+  {
+    "slug": "ublock-origin-chrome",
+    "name": "uBlock Origin on Chrome",
+    "company": "Google",
+    "category": "software",
+    "sin": "enshittified",
+    "date": "2025-07-24",
+    "summary": "The world's largest ad company disabled the extension format that powered its browser's most popular ad blocker. Chrome users can no longer turn it back on.",
+    "sourceUrl": "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline",
+    "alternatives": [
+      {
+        "name": "Firefox",
+        "tag": "Open Source",
+        "note": "Still runs the full uBlock Origin",
+        "url": "https://www.firefox.com"
+      },
+      {
+        "name": "Brave",
+        "tag": "Open Source",
+        "note": "Chromium browser with ad blocking built in",
+        "url": "https://brave.com"
+      }
+    ]
+  },
+  {
+    "slug": "pocket",
+    "name": "Pocket",
+    "company": "Mozilla",
+    "category": "software",
+    "sin": "killed",
+    "date": "2025-07-08",
+    "priceBefore": "Free",
+    "priceAfter": "Discontinued",
+    "summary": "Mozilla bought the read-it-later app, built it into Firefox, then shut it down. Users got a few months to export their saved articles before permanent deletion.",
+    "sourceUrl": "https://support.mozilla.org/en-US/kb/future-of-pocket",
+    "alternatives": [
+      {
+        "name": "wallabag",
+        "tag": "Self-Hosted",
+        "note": "Read-it-later you can host and export",
+        "url": "https://wallabag.org"
+      },
+      {
+        "name": "Raindrop.io",
+        "tag": "Fair Pricing",
+        "note": "Generous free plan with full bookmark export",
+        "url": "https://raindrop.io"
+      }
+    ]
+  },
+  {
+    "slug": "adobe-creative-cloud",
+    "name": "Creative Cloud All Apps",
+    "company": "Adobe",
+    "category": "software",
+    "sin": "price-hike",
+    "date": "2025-06-17",
+    "priceBefore": "$89.99/mo",
+    "priceAfter": "$104.99/mo",
+    "summary": "Adobe renamed All Apps to \"Creative Cloud Pro\", bundled in more generative AI, and charged North American subscribers extra for it. The month-to-month plan crossed $100.",
+    "sourceUrl": "https://9to5mac.com/2025/05/20/top-tier-adobe-creative-cloud-plan-increasing-to-800-per-year/",
+    "alternatives": [
+      {
+        "name": "Krita",
+        "tag": "Open Source",
+        "note": "Free professional painting, no account required",
+        "url": "https://krita.org"
+      },
+      {
+        "name": "DaVinci Resolve Studio",
+        "tag": "One-Time Buy",
+        "note": "Pay once for professional video editing",
+        "url": "https://www.blackmagicdesign.com/products/davinciresolve/studio"
+      }
+    ]
+  },
+  {
+    "slug": "skype",
+    "name": "Skype",
+    "company": "Microsoft",
+    "category": "software",
+    "sin": "killed",
+    "date": "2025-05-05",
+    "priceBefore": "Free",
+    "priceAfter": "Discontinued",
+    "summary": "The app that made \"to Skype\" a verb was retired after 22 years, about 14 of them under Microsoft. Users were pointed to the free version of Teams.",
+    "sourceUrl": "https://techcrunch.com/2025/02/28/microsoft-hangs-up-on-skype-service-to-shut-down-may-5-2025/",
+    "alternatives": [
+      {
+        "name": "Signal",
+        "tag": "Open Source",
+        "note": "Encrypted calls from a nonprofit, no ads",
+        "url": "https://signal.org"
+      },
+      {
+        "name": "Jitsi Meet",
+        "tag": "Self-Hosted",
+        "note": "Video calls you can host yourself",
+        "url": "https://jitsi.org"
+      }
+    ]
+  },
+  {
+    "slug": "plex-remote-streaming",
+    "name": "Plex Remote Streaming",
+    "company": "Plex",
+    "category": "streaming",
+    "sin": "paywalled",
+    "date": "2025-04-29",
+    "priceBefore": "Free",
+    "priceAfter": "$1.99/mo",
+    "summary": "Watching your own files from your own server while away from home became a paid feature. The lifetime Plex Pass more than doubled the same day, from $119.99 to $249.99.",
+    "sourceUrl": "https://techcrunch.com/2025/03/19/streamer-plex-raises-subscription-price-for-the-first-time-in-a-decade",
+    "alternatives": [
+      {
+        "name": "Jellyfin",
+        "tag": "Open Source",
+        "note": "Free remote streaming with no paid tier",
+        "url": "https://jellyfin.org"
+      },
+      {
+        "name": "Tailscale",
+        "tag": "Fair Pricing",
+        "note": "Secure remote access, free for personal use",
+        "url": "https://tailscale.com"
+      }
+    ]
+  },
+  {
+    "slug": "kindle-usb-download",
+    "name": "Kindle USB Downloads",
+    "company": "Amazon",
+    "category": "other",
+    "sin": "enshittified",
+    "date": "2025-02-26",
+    "summary": "Amazon removed the button that let customers download the ebooks they had bought to a computer. Buying a book now means Amazon decides where it lives.",
+    "sourceUrl": "https://goodereader.com/blog/kindle/amazon-removing-download-and-transfer-on-the-kindle-feb-26th",
+    "alternatives": [
+      {
+        "name": "Calibre",
+        "tag": "Open Source",
+        "note": "Manages and converts your own ebook library",
+        "url": "https://calibre-ebook.com"
+      },
+      {
+        "name": "Kobo",
+        "tag": "One-Time Buy",
+        "note": "E-readers that accept your own ePubs",
+        "url": "https://www.kobo.com"
+      }
+    ]
+  },
+  {
+    "slug": "spotify-car-thing",
+    "name": "Car Thing",
+    "company": "Spotify",
+    "category": "hardware",
+    "sin": "killed",
+    "date": "2024-12-09",
+    "priceBefore": "$89.99",
+    "priceAfter": "Bricked",
+    "summary": "Spotify remotely disabled every Car Thing it had sold, turning working hardware into e-waste. Owners who wanted to discuss a refund had until mid-January to contact support.",
+    "sourceUrl": "https://9to5google.com/2024/12/09/spotify-officially-kills-car-thing-remaining-units-no-longer-work/",
+    "alternatives": [
+      {
+        "name": "DeskThing",
+        "tag": "Open Source",
+        "note": "Community software that revives bricked Car Things",
+        "url": "https://github.com/ItsRiprod/DeskThing"
+      }
+    ]
+  },
+  {
+    "slug": "peloton-used-equipment",
+    "name": "Used Peloton Bikes",
+    "company": "Peloton",
+    "category": "other",
+    "sin": "paywalled",
+    "date": "2024-08-22",
+    "priceBefore": "$0",
+    "priceAfter": "$95 activation fee",
+    "summary": "Peloton started charging new subscribers a one-time fee for bringing a secondhand machine. The bike was already paid for, just not by them.",
+    "sourceUrl": "https://www.nbcnews.com/news/rcna167815",
+    "alternatives": [
+      {
+        "name": "QZ (qdomyos-zwift)",
+        "tag": "Open Source",
+        "note": "Connects your bike to other training apps",
+        "url": "https://github.com/cagnulein/qdomyos-zwift"
+      },
+      {
+        "name": "Concept2",
+        "tag": "One-Time Buy",
+        "note": "Durable machines that need no subscription",
+        "url": "https://www.concept2.com"
+      }
+    ]
+  },
+  {
+    "slug": "sonos-app",
+    "name": "Sonos App",
+    "company": "Sonos",
+    "category": "hardware",
+    "sin": "enshittified",
+    "date": "2024-05-07",
+    "summary": "A redesigned app shipped without basics like alarms and sleep timers, on speakers people had already paid for. The CEO publicly apologized eleven weeks later.",
+    "sourceUrl": "https://www.macrumors.com/2024/07/25/sonos-app-update-apology/",
+    "alternatives": [
+      {
+        "name": "Music Assistant",
+        "tag": "Open Source",
+        "note": "Controls many speaker brands, including Sonos",
+        "url": "https://www.music-assistant.io"
+      },
+      {
+        "name": "WiiM",
+        "tag": "One-Time Buy",
+        "note": "Affordable streamers that work without a subscription",
+        "url": "https://www.wiimhome.com"
+      }
+    ]
+  },
+  {
+    "slug": "windows-11-start-menu-ads",
+    "name": "Windows 11 Start Menu",
+    "company": "Microsoft",
+    "category": "software",
+    "sin": "enshittified",
+    "date": "2024-04-24",
+    "summary": "An update put app ads in the Start menu's Recommended section and switched them on by default. The off switch sits in Settings, under Personalization.",
+    "sourceUrl": "https://www.engadget.com/windows-11-now-comes-with-its-own-adware-124531977.html",
+    "alternatives": [
+      {
+        "name": "Linux Mint",
+        "tag": "Open Source",
+        "note": "Familiar desktop without ads or accounts",
+        "url": "https://linuxmint.com"
+      },
+      {
+        "name": "Start11",
+        "tag": "One-Time Buy",
+        "note": "Replaces the Start menu entirely",
+        "url": "https://www.stardock.com/products/start11/"
+      }
+    ]
+  },
+  {
+    "slug": "the-crew",
+    "name": "The Crew",
+    "company": "Ubisoft",
+    "category": "gaming",
+    "sin": "killed",
+    "date": "2024-03-31",
+    "summary": "Ubisoft switched off the servers of its always-online 2014 racer, and the single-player campaign died with them. Licenses then began disappearing from players' libraries.",
+    "sourceUrl": "https://www.ubisoft.com/en-gb/game/the-crew/the-crew-2/news-updates/3u0la29yUBGBzYlwKp5QMZ/an-update-on-the-crew",
+    "alternatives": [
+      {
+        "name": "BeamNG.drive",
+        "tag": "One-Time Buy",
+        "note": "Deep single-player driving sim, bought once",
+        "url": "https://www.beamng.com"
+      },
+      {
+        "name": "GOG",
+        "tag": "One-Time Buy",
+        "note": "DRM-free games you can back up",
+        "url": "https://www.gog.com"
+      }
+    ]
+  },
+  {
+    "slug": "vmware-esxi-free",
+    "name": "VMware ESXi Free",
+    "company": "Broadcom",
+    "category": "cloud",
+    "sin": "killed",
+    "date": "2024-02-12",
+    "priceBefore": "Free",
+    "priceAfter": "Discontinued",
+    "summary": "Less than three months after buying VMware, Broadcom ended the free hypervisor that a generation of admins learned on. It quietly returned in April 2025, long after many had moved on.",
+    "sourceUrl": "https://www.osnews.com/story/138575/broadcom-vmware-ends-free-vmware-vsphere-hypervisor-closing-an-era/",
+    "alternatives": [
+      {
+        "name": "Proxmox VE",
+        "tag": "Open Source",
+        "note": "Full virtualization platform, free to use",
+        "url": "https://www.proxmox.com/en/"
+      },
+      {
+        "name": "XCP-ng",
+        "tag": "Open Source",
+        "note": "Community hypervisor with optional paid support",
+        "url": "https://xcp-ng.org"
+      }
+    ]
+  },
+  {
+    "slug": "amazon-prime-video-ads",
+    "name": "Prime Video",
+    "company": "Amazon",
+    "category": "streaming",
+    "sin": "enshittified",
+    "date": "2024-01-29",
+    "priceBefore": "Ad-free",
+    "priceAfter": "+$2.99/mo for no ads",
+    "summary": "Amazon inserted ads into a service Prime members were already paying for. Getting the old ad-free experience back cost an extra $2.99 a month.",
+    "sourceUrl": "https://www.macrumors.com/2023/12/27/amazon-prime-video-to-feature-ads-from-january-29/",
+    "alternatives": [
+      {
+        "name": "Kodi",
+        "tag": "Open Source",
+        "note": "Plays your own library, zero ads",
+        "url": "https://kodi.tv"
+      },
+      {
+        "name": "Hoopla",
+        "tag": "Fair Pricing",
+        "note": "Borrow movies free through your library",
+        "url": "https://www.hoopladigital.com"
+      }
+    ]
+  },
+  {
+    "slug": "evernote-free",
+    "name": "Evernote Free",
+    "company": "Bending Spoons",
+    "category": "software",
+    "sin": "paywalled",
+    "date": "2023-12-04",
+    "priceBefore": "100,000 notes",
+    "priceAfter": "50 notes",
+    "summary": "Evernote cut its free plan to 50 notes and a single notebook. Anyone over the limit could still read and export old notes, but had to pay to write a new one.",
+    "sourceUrl": "https://techcrunch.com/2023/11/29/its-official-evernote-will-restrict-free-users-to-50-notes/",
+    "alternatives": [
+      {
+        "name": "Joplin",
+        "tag": "Open Source",
+        "note": "Unlimited notes, imports Evernote exports directly",
+        "url": "https://joplinapp.org"
+      },
+      {
+        "name": "Obsidian",
+        "tag": "Fair Pricing",
+        "note": "Free core app, notes stay local files",
+        "url": "https://obsidian.md"
+      }
+    ]
+  },
+  {
+    "slug": "unity-runtime-fee",
+    "name": "Unity Runtime Fee",
+    "company": "Unity",
+    "category": "gaming",
+    "sin": "price-hike",
+    "date": "2023-09-12",
+    "priceBefore": "$0 per install",
+    "priceAfter": "$0.20 per install",
+    "summary": "Unity announced it would bill developers each time a player installed their game, including games already released. It canceled the fee a year later and raised Pro and Enterprise prices instead.",
+    "sourceUrl": "https://www.axios.com/2023/09/13/unity-runtime-fee-policy-marc-whitten",
+    "alternatives": [
+      {
+        "name": "Godot",
+        "tag": "Open Source",
+        "note": "Free engine with no royalties ever",
+        "url": "https://godotengine.org"
+      },
+      {
+        "name": "GameMaker",
+        "tag": "One-Time Buy",
+        "note": "One-time commercial license, no install fees",
+        "url": "https://gamemaker.io"
+      }
+    ]
+  },
+  {
+    "slug": "google-domains",
+    "name": "Google Domains",
+    "company": "Google",
+    "category": "cloud",
+    "sin": "killed",
+    "date": "2023-09-07",
+    "priceBefore": "$12/yr",
+    "priceAfter": "Sold off",
+    "summary": "Google sold its domain registrar to Squarespace and stopped selling domains the same day. Customers who had picked Google became Squarespace customers instead.",
+    "sourceUrl": "https://9to5google.com/2023/09/16/google-domains-stopped-selling/",
+    "alternatives": [
+      {
+        "name": "Cloudflare Registrar",
+        "tag": "Fair Pricing",
+        "note": "No markup on registrations or renewals",
+        "url": "https://www.cloudflare.com/products/registrar/"
+      },
+      {
+        "name": "Porkbun",
+        "tag": "Fair Pricing",
+        "note": "Low prices with free WHOIS privacy",
+        "url": "https://porkbun.com"
+      }
+    ]
+  },
+  {
+    "slug": "apollo-for-reddit",
+    "name": "Apollo for Reddit",
+    "company": "Reddit",
+    "category": "other",
+    "sin": "killed",
+    "date": "2023-06-30",
+    "priceBefore": "Free",
+    "priceAfter": "Discontinued",
+    "summary": "Reddit put a price on its API that Apollo's developer estimated at $20 million a year. One of the most popular ways to read Reddit shut down the day before it took effect.",
+    "sourceUrl": "https://www.macrumors.com/2023/06/30/apollo-app-shutting-down-today/",
+    "alternatives": [
+      {
+        "name": "Voyager",
+        "tag": "Open Source",
+        "note": "Apollo-style client for the open Lemmy network",
+        "url": "https://vger.app"
+      },
+      {
+        "name": "Lemmy",
+        "tag": "Open Source",
+        "note": "Community-run Reddit alternative anyone can host",
+        "url": "https://join-lemmy.org"
+      }
+    ]
+  },
+  {
+    "slug": "twitter-api",
+    "name": "Twitter API",
+    "company": "X (Twitter)",
+    "category": "cloud",
+    "sin": "paywalled",
+    "date": "2023-04-06",
+    "priceBefore": "Free",
+    "priceAfter": "$100/mo",
+    "summary": "Twitter shut off the free API that countless bots, researchers and small apps were built on. The cheapest useful tier was $100 a month, and the next step up was reported at $42,000.",
+    "sourceUrl": "https://9to5mac.com/2023/04/06/twitter-shuts-down-free-api/",
+    "alternatives": [
+      {
+        "name": "Mastodon",
+        "tag": "Open Source",
+        "note": "Open API without a paywall",
+        "url": "https://joinmastodon.org"
+      },
+      {
+        "name": "Bluesky",
+        "tag": "Open Source",
+        "note": "Open protocol with free API access",
+        "url": "https://bsky.social"
+      }
+    ]
+  },
+  {
+    "slug": "hp-third-party-ink",
+    "name": "HP Printers",
+    "company": "HP",
+    "category": "hardware",
+    "sin": "enshittified",
+    "date": "2023-03-13",
+    "summary": "A firmware update made HP printers reject many third-party cartridges. A class action claims HP raised its ink and Instant Ink prices around the same time.",
+    "sourceUrl": "https://www.techradar.com/pro/hp-is-being-sued-again-over-blocking-third-party-ink",
+    "alternatives": [
+      {
+        "name": "Epson EcoTank",
+        "tag": "One-Time Buy",
+        "note": "Refillable ink tanks instead of chipped cartridges",
+        "url": "https://epson.com/ecotank-ink-tank-printers"
+      }
+    ]
+  },
+  {
+    "slug": "google-stadia",
+    "name": "Google Stadia",
+    "company": "Google",
+    "category": "gaming",
+    "sin": "killed",
+    "date": "2023-01-18",
+    "summary": "Google's cloud gaming future lasted just over three years. It did refund hardware and game purchases, which is more than most corpses on this page can say.",
+    "sourceUrl": "https://support.google.com/stadia/answer/9580659?hl=en",
+    "alternatives": [
+      {
+        "name": "Moonlight",
+        "tag": "Open Source",
+        "note": "Stream games from your own PC",
+        "url": "https://moonlight-stream.org"
+      },
+      {
+        "name": "GOG",
+        "tag": "One-Time Buy",
+        "note": "DRM-free games that outlive any service",
+        "url": "https://www.gog.com"
+      }
+    ]
+  },
+  {
+    "slug": "heroku-free-tier",
+    "name": "Heroku Free Tier",
+    "company": "Salesforce",
+    "category": "cloud",
+    "sin": "paywalled",
+    "date": "2022-11-28",
+    "priceBefore": "Free",
+    "priceAfter": "$5/mo",
+    "summary": "The free tier that taught a generation of developers to deploy was removed, along with its free databases. Salesforce blamed fraud and abuse.",
+    "sourceUrl": "https://www.heroku.com/blog/next-chapter/",
+    "alternatives": [
+      {
+        "name": "Coolify",
+        "tag": "Self-Hosted",
+        "note": "Heroku-style deploys on your own server",
+        "url": "https://coolify.io"
+      },
+      {
+        "name": "Hetzner",
+        "tag": "Fair Pricing",
+        "note": "Low-cost servers to run Coolify on",
+        "url": "https://www.hetzner.com"
+      }
+    ]
+  },
+  {
+    "slug": "slack-free",
+    "name": "Slack Free",
+    "company": "Salesforce",
+    "category": "software",
+    "sin": "paywalled",
+    "date": "2022-09-01",
+    "priceBefore": "10,000 messages",
+    "priceAfter": "90 days",
+    "summary": "Slack swapped its free 10,000-message archive for a 90-day window. Small teams that took years to reach the old limit lost sight of their own history unless they paid.",
+    "sourceUrl": "https://tidbits.com/2022/07/27/examining-slacks-new-free-plan-restrictions-and-motivations/",
+    "alternatives": [
+      {
+        "name": "Zulip",
+        "tag": "Open Source",
+        "note": "Full history when you self-host it",
+        "url": "https://zulip.com"
+      },
+      {
+        "name": "Pumble",
+        "tag": "Fair Pricing",
+        "note": "Unlimited message history on free plan",
+        "url": "https://pumble.com"
+      }
+    ]
+  },
+  {
+    "slug": "lastpass-free",
+    "name": "LastPass Free",
+    "company": "LastPass",
+    "category": "software",
+    "sin": "paywalled",
+    "date": "2021-03-16",
+    "priceBefore": "Free",
+    "priceAfter": "$3/mo",
+    "summary": "LastPass made free users choose between their computers and their phones. Having your passwords on both, the point of a password manager, became a Premium feature.",
+    "sourceUrl": "https://www.macrumors.com/2021/02/16/lastpass-free-account-limits/",
+    "alternatives": [
+      {
+        "name": "Bitwarden",
+        "tag": "Open Source",
+        "note": "Unlimited devices on the free plan",
+        "url": "https://bitwarden.com"
+      },
+      {
+        "name": "Proton Pass",
+        "tag": "Fair Pricing",
+        "note": "Free plan syncs across all devices",
+        "url": "https://proton.me/pass"
+      }
+    ]
+  },
+  {
+    "slug": "dropbox-basic",
+    "name": "Dropbox Basic",
+    "company": "Dropbox",
+    "category": "cloud",
+    "sin": "paywalled",
+    "date": "2019-03-14",
+    "priceBefore": "Unlimited devices",
+    "priceAfter": "3 devices",
+    "summary": "A service built to sync all your devices capped free accounts at three of them. The limit is still there, and the way around it is still a paid plan.",
+    "sourceUrl": "https://www.macrumors.com/2019/03/14/dropbox-free-storage-plan-three-devices/",
+    "alternatives": [
+      {
+        "name": "Nextcloud",
+        "tag": "Self-Hosted",
+        "note": "Your own cloud, no device limits",
+        "url": "https://nextcloud.com"
+      },
+      {
+        "name": "pCloud",
+        "tag": "One-Time Buy",
+        "note": "Lifetime storage plans, no subscription",
+        "url": "https://www.pcloud.com"
+      }
+    ]
+  }
+]

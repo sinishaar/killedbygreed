@@ -1,0 +1,20 @@
+---
+import { GITHUB_REPO, HAS_REPO, SUBMIT_URL } from '../config.mjs';
+---
+
+<footer class="border-line text-muted border-t text-xs">
+  <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 sm:px-6 md:flex-row md:items-center md:justify-between">
+    <p class="max-w-2xl leading-relaxed">
+      Some escape links may be affiliate links that help keep this site running. Alternatives are chosen on merit, not
+      commission.
+    </p>
+    <nav aria-label="Footer" class="flex shrink-0 gap-4">
+      {
+        HAS_REPO && (
+          <a href={GITHUB_REPO} target="_blank" rel="noopener" class="hover:text-ink underline underline-offset-4">GitHub</a>
+        )
+      }
+      <a href={SUBMIT_URL} target="_blank" rel="noopener" class="hover:text-ink underline underline-offset-4">Submit a Case</a>
+    </nav>
+  </div>
+</footer>

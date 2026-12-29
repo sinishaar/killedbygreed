@@ -1,0 +1,56 @@
+---
+import CaseMeta from '../../components/CaseMeta.astro';
+import EscapeHatch from '../../components/EscapeHatch.astro';
+import Price from '../../components/Price.astro';
+import { SITE_NAME } from '../../config.mjs';
+import Layout from '../../layouts/Layout.astro';
+import { cases, SINS } from '../../lib/cases';
+
+export function getStaticPaths() {
+  return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const sourceHost = new URL(item.sourceUrl).hostname.replace(/^www\./, '');
+---
+
+<Layout
+  title={`${item.name} (${SINS[item.sin].label}) | ${SITE_NAME}`}
+  description={item.summary}
+  path={`/case/${item.slug}`}
+  image={`/og/${item.slug}.png`}
+  type="article"
+>
+  <div class="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
+    <nav>
+      <a href="/" class="border-line bg-card text-ink hover:border-muted inline-block border px-4 py-2 text-sm font-semibold transition-colors">
+        ← Back to Graveyard
+      </a>
+    </nav>
+
+    <main class="mt-8">
+      <article class="border-line bg-card border">
+        <div class="p-6 sm:p-10">
+          <CaseMeta item={item} />
+          <h1 class="text-ink mt-6 font-serif text-4xl leading-tight font-bold text-balance sm:text-5xl">{item.name}</h1>
+          <p class="text-muted mt-2">{item.company}</p>
+          <div class="mt-5 empty:hidden"><Price item={item} /></div>
+          <p class="text-ink mt-6 font-serif text-lg leading-relaxed">{item.summary}</p>
+          <p class="mt-6 text-sm">
+            <a href={item.sourceUrl} target="_blank" rel="noopener" class="hover:text-ink underline underline-offset-4">
+              Source: {sourceHost} ↗︎
+            </a>
+          </p>
+        </div>
+        {
+          item.alternatives.length > 0 && (
+            <section class="border-escape/20 bg-escape/5 border-t p-6 sm:px-10 sm:py-8">
+              <h2 class="text-escape mb-4 text-sm font-semibold">Escape Hatch</h2>
+              <EscapeHatch alternatives={item.alternatives} />
+            </section>
+          )
+        }
+      </article>
+    </main>
+  </div>
+</Layout>

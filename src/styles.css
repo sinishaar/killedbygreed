@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-page: #0a0a0d;
+  --color-card: #121217;
+  --color-line: #23232b;
+  --color-ink: #ededf0;
+  --color-body: #b6b6c0;
+  --color-muted: #8a8a96;
+
+  --color-killed: #f87171;
+  --color-hike: #fb923c;
+  --color-paywalled: #c084fc;
+  --color-enshittified: #facc15;
+  --color-escape: #34d399;
+
+  --font-serif: Georgia, 'Times New Roman', serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Killed by Greed</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #0a0a0d; --card: #121217; --line: #23232b; --field: #3a3a46;
+    --ink: #ededf0; --body: #b6b6c0; --muted: #8a8a96;
+    --killed: #f87171; --price-hike: #fb923c; --paywalled: #c084fc; --enshittified: #facc15; --ok: #34d399;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
+  body { background: var(--page); color: var(--body); font: 14px/1.5 system-ui, sans-serif; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  h1 { font: bold 20px Georgia, serif; color: var(--ink); }
+  h2 { font: bold 20px Georgia, serif; color: var(--ink); overflow-wrap: anywhere; }
+  h3 { font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+  a { color: inherit; text-underline-offset: 3px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .mono { font-family: ui-monospace, Consolas, monospace; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .grow { flex: 1; min-width: 0; }
+
+  header { border-bottom: 1px solid var(--line); }
+  header > .row, .wrap { max-width: 1280px; margin: 0 auto; padding: 12px 20px; }
+  header > .row { gap: 12px 24px; }
+  .wrap { padding-block: 20px; }
+
+  button, input, select, textarea { font: inherit; color: var(--ink); background: var(--page); border: 1px solid var(--field); border-radius: 0; }
+  button { padding: 6px 12px; cursor: pointer; white-space: nowrap; background: var(--card); }
+  button:hover:not(:disabled) { border-color: var(--muted); }
+  button:disabled { opacity: .5; cursor: default; }
+  button.primary, [role=tab][aria-selected=true] { background: var(--ink); color: var(--page); border-color: var(--ink); font-weight: 600; }
+  button.danger:hover { color: var(--killed); border-color: var(--killed); }
+  button.small { padding: 3px 9px; font-size: 12px; }
+  input:not([type=checkbox]), select, textarea { width: 100%; padding: 7px 10px; }
+  textarea { resize: vertical; min-height: 88px; }
+  input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--ink); }
+
+  #cases { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--line); }
+  .toolbar { padding: 12px; border-bottom: 1px solid var(--line); }
+  .sidebar { position: sticky; top: 20px; }
+  #list { list-style: none; padding: 0; max-height: calc(100vh - 140px); overflow-y: auto; }
+  #list li, .news li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  #list li.current { background: #1c1c24; }
+  #list li:last-child, .news li:last-child { border-bottom: 0; }
+
+  form { padding: 20px; }
+  .fields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  label { display: block; color: var(--body); font-size: 13px; }
+  label > :is(input, select, textarea) { margin-top: 4px; font-size: 14px; }
+  label.check { display: flex; gap: 8px; align-items: center; }
+  .w2 { grid-column: span 2; } .w3 { grid-column: span 3; } .w4 { grid-column: span 4; } .w6 { grid-column: 1 / -1; }
+  fieldset { border: 0; padding: 0; margin-top: 24px; min-width: 0; }
+  legend { color: var(--ink); font-weight: 600; padding: 0; }
+  .alt { border: 1px solid var(--line); padding: 14px; margin-top: 10px; }
+  .alt .fields { margin-top: 0; }
+  .save { align-items: flex-start; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .save p { padding-top: 7px; }
+  .error { color: var(--killed); white-space: pre-line; }
+  .ok { color: var(--ok); }
+
+  .news { list-style: none; padding: 0; margin-top: 16px; }
+  .news li { align-items: flex-start; padding: 14px; }
+  .news p { margin-top: 4px; }
+  .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  @media (max-width: 860px) {
+    #cases { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { position: static; }
+    #list { max-height: 45vh; }
+    .w2, .w3, .w4 { grid-column: 1 / -1; }
+    .news li { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>Killed by Greed admin</h1>
+    <div class="row" role="tablist" aria-label="Sekcije">
+      <button role="tab" id="tab-cases" aria-controls="cases" aria-selected="true">Cases</button>
+      <button role="tab" id="tab-radar" aria-controls="radar" aria-selected="false">Radar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="cases" role="tabpanel" aria-labelledby="tab-cases">
+    <div class="panel sidebar">
+      <div class="row toolbar">
+        <input id="search" class="grow" type="search" placeholder="Pretraži" aria-label="Pretraži stavke">
+        <button id="new">Nova stavka</button>
+      </div>
+      <ul id="list"></ul>
+      <p id="count" class="muted" style="padding:10px 12px"></p>
+    </div>
+
+    <form id="form" class="panel" novalidate autocomplete="off">
+      <h2 id="form-title">Nova stavka</h2>
+      <p id="form-hint" class="muted" hidden></p>
+      <div class="fields">
+        <label class="w3">Ime<input name="name"></label>
+        <label class="w3">Kompanija<input name="company"></label>
+        <label class="w6">Slug<input name="slug" class="mono"></label>
+        <label class="w2">Greh<select name="sin"></select></label>
+        <label class="w2">Kategorija<select name="category"></select></label>
+        <label class="w2">Datum<input name="date" type="date"></label>
+        <label class="w3">Cena pre (opciono)<input name="priceBefore" placeholder="$9.99/mo"></label>
+        <label class="w3">Cena posle (opciono)<input name="priceAfter" placeholder="$19.99/mo ili Discontinued"></label>
+        <label class="w6">Opis, 1-2 rečenice na engleskom<textarea name="summary"></textarea></label>
+        <label class="w6">Link ka izvoru<input name="sourceUrl" type="url" placeholder="https://"></label>
+      </div>
+      <fieldset>
+        <legend>Alternative</legend>
+        <p class="muted">Na kartici se vide prve dve.</p>
+        <div id="alts"></div>
+        <button type="button" id="add-alt" style="margin-top:10px">Dodaj alternativu</button>
+      </fieldset>
+      <div class="row save">
+        <button class="primary">Sačuvaj</button>
+        <p id="form-status" class="grow" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <section id="radar" role="tabpanel" aria-labelledby="tab-radar" hidden>
+    <div class="row">
+      <button id="fetch" class="primary">Povuci vesti sada</button>
+      <button id="analyze" hidden disabled>AI analiza</button>
+      <p id="radar-status" class="grow" role="status"></p>
+    </div>
+    <p id="ai-hint" class="muted" style="margin-top:8px" hidden>Za AI analizu dodaj ANTHROPIC_API_KEY ili GEMINI_API_KEY u .env i ponovo pokreni admin.</p>
+    <div id="found-block" hidden>
+      <h2 style="margin-top:24px">AI predlozi</h2>
+      <p class="muted">AI vidi samo naslov i kratak izvod. Proveri činjenice i linkove pre čuvanja.</p>
+      <ul id="found" class="news panel"></ul>
+    </div>
+    <h2 id="news-title" style="margin-top:24px" hidden>Naslovi</h2>
+    <ul id="news" class="news panel" hidden></ul>
+  </section>
+</main>
+
+<template id="alt-template">
+  <div class="alt" role="group">
+    <div class="fields">
+      <label class="w3">Ime<input data-key="name"></label>
+      <label class="w3">Oznaka<select data-key="tag"></select></label>
+      <label class="w6">Zašto je bolja, 5-8 reči na engleskom<input data-key="note"></label>
+      <label class="w6">Link<input data-key="url" type="url" placeholder="https://"></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label class="check grow"><input type="checkbox" data-key="sponsored"> Sponsored / Affiliate</label>
+      <button type="button" class="small" data-action="up">Pomeri gore</button>
+      <button type="button" class="small danger" data-action="remove">Ukloni</button>
+    </div>
+  </div>
+</template>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const form = $('form');
+  const FIELDS = ['name', 'company', 'slug', 'sin', 'category', 'date', 'priceBefore', 'priceAfter', 'summary', 'sourceUrl'];
+  let cases = [];
+  let editing = null; // slug of the case being edited, null for a new one
+  let autoSlug = true;
+  let snapshot = '';
+
+  /** Builds an element. Text is always set as text, so headlines can never inject HTML. */
+  function el(tag, props = {}, ...children) {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  }
+
+  async function api(path, body) {
+    const response = await fetch(`/api/${path}`, body && {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }).catch(() => { throw new Error('Admin server ne odgovara. Da li je npm run admin i dalje pokrenut?'); });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.problems.join('\n'));
+    return result;
+  }
+
+  function say(node, message, kind = '') {
+    node.textContent = message;
+    node.className = `grow ${kind}`;
+  }
+
+  /** Runs an action with the button disabled and shows any error next to it. */
+  async function run(button, status, message, action) {
+    button.disabled = true;
+    say(status, message);
+    try {
+      say(status, (await action()) ?? '', 'ok');
+    } catch (error) {
+      say(status, error.message, 'error');
+      status.scrollIntoView({ block: 'nearest' });
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  // ---------------------------------------------------------------- tabs
+
+  function showTab(name) {
+    for (const tab of ['cases', 'radar']) {
+      $(tab).hidden = tab !== name;
+      $(`tab-${tab}`).ariaSelected = String(tab === name);
+    }
+  }
+  $('tab-cases').onclick = () => showTab('cases');
+  $('tab-radar').onclick = () => showTab('radar');
+
+  // ---------------------------------------------------------------- list
+
+  function renderList() {
+    const words = $('search').value.toLowerCase().split(/\s+/).filter(Boolean);
+    const visible = cases.filter((item) => {
+      const text = [item.name, item.company, item.slug, item.sin, item.category, item.summary, ...item.alternatives.map((a) => a.name)]
+        .join(' ').toLowerCase();
+      return words.every((word) => text.includes(word));
+    });
+    $('list').replaceChildren(...visible.map((item) => {
+      const sin = el('span', { textContent: item.sin });
+      sin.style.color = `var(--${item.sin})`;
+      return el('li', { className: item.slug === editing ? 'current' : '' },
+        el('div', { className: 'grow' },
+          el('h3', { textContent: item.name }),
+          el('p', { className: 'muted' }, sin, `, ${item.company}, `, el('span', { className: 'mono', textContent: item.date }))),
+        el('button', { className: 'small', textContent: 'Izmeni', ariaLabel: `Izmeni ${item.name}`, onclick: () => openForm(item, { slug: item.slug }) }),
+        el('button', { className: 'small danger', textContent: 'Obriši', ariaLabel: `Obriši ${item.name}`, onclick: () => remove(item) }));
+    }));
+    $('count').textContent = `${visible.length} od ${cases.length}`;
+  }
+  $('search').oninput = renderList;
+
+  async function remove(item) {
+    if (!confirm(`Obrisati "${item.name}" iz cases.json?`)) return;
+    try {
+      ({ cases } = await api('delete', { slug: item.slug }));
+      if (editing === item.slug) fillForm({});
+      renderList();
+      say($('form-status'), `Obrisano: ${item.name}`, 'ok');
+    } catch (error) {
+      say($('form-status'), error.message, 'error');
+    }
+  }
+
+  // ---------------------------------------------------------------- form
+
+  const slugify = (value) =>
+    value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  function addAlternative(alt = {}) {
+    const node = $('alt-template').content.firstElementChild.cloneNode(true);
+    node.ariaLabel = 'Alternativa';
+    for (const input of node.querySelectorAll('[data-key]')) {
+      if (input.type === 'checkbox') input.checked = alt.sponsored === true;
+      else input.value = alt[input.dataset.key] ?? (input.dataset.key === 'tag' ? 'Open Source' : '');
+    }
+    node.querySelector('[data-action=remove]').onclick = () => node.remove();
+    node.querySelector('[data-action=up]').onclick = () => node.previousElementSibling?.before(node);
+    $('alts').append(node);
+    return node;
+  }
+
+  function readForm() {
+    const item = Object.fromEntries(FIELDS.map((key) => [key, form.elements[key].value]));
+    item.alternatives = [...$('alts').children].map((node) =>
+      Object.fromEntries([...node.querySelectorAll('[data-key]')].map((input) =>
+        [input.dataset.key, input.type === 'checkbox' ? input.checked : input.value])));
+    return item;
+  }
+  const isDirty = () => JSON.stringify(readForm()) !== snapshot;
+
+  function fillForm(item, { slug = null, hint = '' } = {}) {
+    editing = slug;
+    autoSlug = !item.slug;
+    for (const key of FIELDS) form.elements[key].value = item[key] ?? '';
+    $('alts').replaceChildren();
+    for (const alt of item.alternatives ?? [{}]) addAlternative(alt);
+    $('form-title').textContent = slug === null ? 'Nova stavka' : item.name;
+    $('form-hint').textContent = hint;
+    $('form-hint').hidden = !hint;
+    say($('form-status'), '');
+    snapshot = JSON.stringify(readForm());
+  }
+
+  /** Opens a case in the form, unless that would throw away unsaved work. */
+  function openForm(item, options) {
+    if (isDirty() && !confirm('Imaš nesačuvane izmene u formi. Odbaciti ih?')) return;
+    fillForm(item, options);
+    if (editing === null && Object.keys(item).length) snapshot = ''; // prefilled from the radar, not saved yet
+    renderList();
+    showTab('cases');
+    form.scrollIntoView({ block: 'nearest' });
+    form.elements.name.focus();
+  }
+
+  $('new').onclick = () => openForm({});
+  $('add-alt').onclick = () => addAlternative().querySelector('input').focus();
+  form.elements.slug.oninput = () => { autoSlug = form.elements.slug.value === ''; };
+  form.elements.name.oninput = () => { if (autoSlug) form.elements.slug.value = slugify(form.elements.name.value); };
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    run(form.querySelector('.primary'), $('form-status'), 'Čuvam…', async () => {
+      const result = await api('save', { originalSlug: editing, item: readForm() });
+      cases = result.cases;
+      fillForm(cases.find((item) => item.slug === result.slug), { slug: result.slug });
+      renderList();
+      return 'Sačuvano u cases.json';
+    });
+  };
+  window.onbeforeunload = (event) => { if (isDirty()) event.preventDefault(); };
+
+  // --------------------------------------------------------------- radar
+
+  const day = (time) => new Date(time).toISOString().slice(0, 10);
+  const link = (item) => el('a', { href: item.url, target: '_blank', rel: 'noopener noreferrer', textContent: item.title });
+
+  function renderNews(items) {
+    $('news').replaceChildren(...items.map((item) => {
+      const row = el('li', {},
+        el('div', { className: 'grow' },
+          el('h3', {}, link(item)),
+          el('p', { className: 'muted' }, `${item.source}, `, el('span', { className: 'mono', textContent: day(item.time) })),
+          el('p', { className: 'clamp', textContent: item.excerpt })),
+        el('div', { className: 'row' },
+          el('button', {
+            className: 'small', textContent: 'Ubaci u formu', ariaLabel: `Ubaci u formu: ${item.title}`,
+            onclick: () => openForm({ sourceUrl: item.url, date: day(item.time) }, { hint: `Iz radara: ${item.title}` }),
+          }),
+          el('button', {
+            className: 'small', textContent: 'Sakrij', ariaLabel: `Sakrij: ${item.title}`,
+            onclick: ({ target }) => run(target, $('radar-status'), '', async () => {
+              await api('hide', { url: item.url });
+              row.remove();
+              return 'Sakriveno';
+            }),
+          })));
+      return row;
+    }));
+    $('news').hidden = $('news-title').hidden = !items.length;
+  }
+
+  $('fetch').onclick = () => run($('fetch'), $('radar-status'), 'Povlačim vesti…', async () => {
+    const { items, failed } = await api('news', {});
+    renderNews(items);
+    $('found-block').hidden = true;
+    $('analyze').disabled = !items.length;
+    const skipped = failed.length ? ` Nije uspelo: ${failed.join(', ')}.` : '';
+    return (items.length ? `Novih naslova: ${items.length}.` : 'Nema novih naslova.') + skipped;
+  });
+
+  $('analyze').onclick = () => run($('analyze'), $('radar-status'), 'AI analizira naslove…', async () => {
+    const { found } = await api('analyze', {});
+    $('found').replaceChildren(...found.map((item) => el('li', {},
+      el('div', { className: 'grow' },
+        el('h3', { textContent: `${item.name} (${item.company})` }),
+        el('p', { className: 'muted' }, `${item.sin}, `, el('span', { className: 'mono', textContent: item.date }), ', ',
+          el('a', { href: item.sourceUrl, target: '_blank', rel: 'noopener noreferrer', textContent: 'izvor' })),
+        el('p', { textContent: item.summary })),
+      el('button', {
+        className: 'small', textContent: 'Ubaci u formu', ariaLabel: `Ubaci u formu: ${item.name}`,
+        onclick: () => openForm(item, { hint: 'AI predlog. Proveri činjenice i linkove pre čuvanja.' }),
+      }))));
+    $('found-block').hidden = !found.length;
+    return found.length ? `AI predloga: ${found.length}.` : 'AI nije našao potvrđene slučajeve.';
+  });
+
+  // --------------------------------------------------------------- start
+
+  const fillSelect = (select, values, placeholder) =>
+    select.replaceChildren(...(placeholder ? [new Option(placeholder, '')] : []), ...values.map((value) => new Option(value)));
+
+  api('state').then((state) => {
+    cases = state.cases;
+    fillSelect(form.elements.sin, state.options.sins, 'Izaberi');
+    fillSelect(form.elements.category, state.options.categories, 'Izaberi');
+    fillSelect($('alt-template').content.querySelector('[data-key=tag]'), state.options.tags);
+    $('analyze').hidden = !state.hasAi;
+    $('ai-hint').hidden = state.hasAi;
+    fillForm({});
+    renderList();
+  }).catch((error) => say($('form-status'), error.message, 'error'));
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+---
+import { SINS, type Case } from '../lib/cases';
+
+interface Props {
+  item: Case;
+}
+
+const { item } = Astro.props;
+const { priceBefore, priceAfter } = item;
+---
+
+{
+  (priceBefore || priceAfter) && (
+    <p class="border-line bg-page inline-flex flex-wrap items-center gap-x-2 border px-2.5 py-1 font-mono text-sm">
+      {priceBefore && <span class="text-muted">{priceBefore}</span>}
+      {priceBefore && priceAfter && <span class="text-muted">→</span>}
+      {priceAfter && <span class:list={['font-semibold', SINS[item.sin].text]}>{priceAfter}</span>}
+    </p>
+  )
+}

@@ -1,0 +1,49 @@
+---
+import '../styles.css';
+import Footer from '../components/Footer.astro';
+import { SITE_NAME, SITE_URL } from '../config.mjs';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description, path, image, type = 'website' } = Astro.props;
+const url = new URL(path, SITE_URL).href;
+const imageUrl = new URL(image, SITE_URL).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0A0A0D" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+  </head>
+  <body class="bg-page text-body flex min-h-dvh flex-col antialiased">
+    <div class="flex-1"><slot /></div>
+    <Footer />
+  </body>
+</html>

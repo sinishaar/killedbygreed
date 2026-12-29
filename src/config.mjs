@@ -1,0 +1,11 @@
+// Edit the defaults here, or override them with environment variables at build time.
+export const SITE_URL = process.env.SITE_URL || 'https://killedbygreed.com';
+export const GITHUB_REPO = process.env.GITHUB_REPO || 'https://github.com/sinishaar/killedbygreed';
+
+/** False until GITHUB_REPO above is filled in. */
+export const HAS_REPO = !GITHUB_REPO.includes('YOUR-');
+
+export const SITE_NAME = 'Killed by Greed';
+export const TAGLINE =
+  'Tracking products killed, paywalled, price-gouged, or enshittified — and where to escape.';
+export const SUBMIT_URL = `${GITHUB_REPO}/issues/new?template=submit-case.yml`;

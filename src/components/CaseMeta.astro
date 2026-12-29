@@ -1,0 +1,19 @@
+---
+import { SINS, type Case } from '../lib/cases';
+
+interface Props {
+  item: Case;
+}
+
+const { item } = Astro.props;
+const sin = SINS[item.sin];
+---
+
+<div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
+  <span class:list={['border px-2 py-0.5 font-semibold', sin.badge]}>
+    <span aria-hidden="true">{sin.emoji}</span>
+    {sin.label}
+  </span>
+  <span class="text-muted capitalize">{item.category}</span>
+  <time datetime={item.date} class="text-muted ml-auto font-mono">{item.date}</time>
+</div>

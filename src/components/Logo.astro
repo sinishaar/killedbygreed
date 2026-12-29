@@ -1,0 +1,12 @@
+---
+import { GROUND, STONE } from '../lib/logo';
+
+interface Props {
+  class?: string;
+}
+---
+
+<svg viewBox="0 0 32 32" aria-hidden="true" class={Astro.props.class}>
+  <path fill="currentColor" fill-rule="evenodd" d={STONE}></path>
+  <path class="fill-killed" d={GROUND}></path>
+</svg>
