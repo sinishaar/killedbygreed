@@ -1,8 +1,8 @@
 // Everything you are likely to tweak lives here.
 export default {
-  // A little over 24h, because GitHub often starts scheduled jobs late.
+  // Three days, so nothing is lost when GitHub delays or skips scheduled runs.
   // The overlap is harmless: seen.json filters out anything already processed.
-  lookbackHours: 30,
+  lookbackHours: 72,
 
   hackerNewsQueries: [
     'sunsetting',
