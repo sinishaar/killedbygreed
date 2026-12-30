@@ -280,6 +280,7 @@ export function toCases(found, items, takenSlugs) {
     if (slugs.has(slug)) slug = `${slug}-${sin}-${date}`;
     const item = {
       slug, name, company, category, sin, date,
+      added: today(),
       priceBefore: priceBefore || undefined,
       priceAfter: priceAfter || undefined,
       summary,

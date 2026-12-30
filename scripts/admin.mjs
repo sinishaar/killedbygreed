@@ -38,7 +38,7 @@ async function writeCases(cases) {
 }
 
 /** Keeps known fields only, in a fixed order, and leaves out empty optional ones. */
-function clean(input) {
+function clean(input, added) {
   const text = (value) => (typeof value === 'string' ? value.trim() : '');
   const alternatives = (Array.isArray(input?.alternatives) ? input.alternatives : [])
     .map((alt) => ({
@@ -59,6 +59,7 @@ function clean(input) {
     category: text(input?.category),
     sin: text(input?.sin),
     date: text(input?.date),
+    ...(added && { added }),
     ...(priceBefore && { priceBefore }),
     ...(priceAfter && { priceAfter }),
     summary: text(input?.summary),
@@ -84,7 +85,9 @@ const routes = {
     if (originalSlug !== null && index === -1) {
       throw new UserError(['Ova stavka više nije u cases.json. Osveži stranicu.'], 409);
     }
-    const next = clean(item);
+    // The day a case was added is set once and survives later edits.
+    const added = index === -1 ? new Date().toISOString().slice(0, 10) : cases[index].added;
+    const next = clean(item, added);
     const problems = validateCase(next);
     if (cases.some(({ slug }, i) => slug === next.slug && i !== index)) problems.push('slug is already in use');
     if (problems.length) throw new UserError([...new Set(problems)]);

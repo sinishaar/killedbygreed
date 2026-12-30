@@ -24,6 +24,7 @@ Add an entry to [`src/data/cases.json`](src/data/cases.json):
   "category": "streaming",
   "sin": "price-hike",
   "date": "2026-09-23",
+  "added": "2026-12-29",
   "priceBefore": "$18.99/mo",
   "priceAfter": "$21.49/mo",
   "summary": "Disney has now raised prices every autumn since 2022. Ad-free streaming launched at $6.99 in 2019 and costs more than three times that today.",
@@ -40,7 +41,7 @@ Add an entry to [`src/data/cases.json`](src/data/cases.json):
 ```
 
 - `sin` is `killed`, `price-hike`, `paywalled`, or `enshittified`. The allowed categories and tags are in [`src/data/schema.mjs`](src/data/schema.mjs).
-- `date` is the day the change took effect.
+- `date` is the day the change took effect. `added` is the day you add the case, and it decides the order in the [RSS feed](https://killedbygreed.com/rss.xml).
 - `priceBefore`, `priceAfter`, and `details` (a longer story for the case page) are optional.
 - Keep the summary to one or two factual sentences. Sarcasm is welcome, guesses are not.
 - List open-source and community alternatives first, and tell us if you are affiliated with any of them.

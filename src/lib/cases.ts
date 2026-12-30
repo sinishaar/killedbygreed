@@ -22,6 +22,8 @@ export interface Case {
   category: 'software' | 'streaming' | 'gaming' | 'hardware' | 'cloud' | 'other';
   sin: Sin;
   date: string;
+  /** Day the case was added to the site. Decides its place in the RSS feed. */
+  added?: string;
   priceBefore?: string;
   priceAfter?: string;
   summary: string;
@@ -67,9 +69,10 @@ export function lastUpdated(): string {
 }
 
 const updated = lastUpdated();
+const today = new Date().toISOString().slice(0, 10);
 
 /**
- * When the page went live, which is not the same as when the product died.
- * Uses the case date, but never before the site launched or after the last update.
+ * When the page went live, which is not the same as when the product died. Never in the future.
+ * Without an "added" day it uses the case date, but never before the site launched or after the last update.
  */
-export const publishedOn = (item: Case) => [LAUNCH_DATE, item.date, updated].sort()[1];
+export const publishedOn = (item: Case) => [item.added ?? [LAUNCH_DATE, item.date, updated].sort()[1], today].sort()[0];

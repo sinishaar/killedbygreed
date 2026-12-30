@@ -25,6 +25,7 @@ export function validateCase(item) {
   check(CATEGORIES.includes(item.category), `category must be one of: ${CATEGORIES.join(', ')}`);
   check(SINS.includes(item.sin), `sin must be one of: ${SINS.join(', ')}`);
   check(isDate(item.date), 'date must be a real YYYY-MM-DD date');
+  check(item.added === undefined || isDate(item.added), 'added must be a real YYYY-MM-DD date or left out');
   check(isUrl(item.sourceUrl), 'sourceUrl must be a full http(s) URL');
   check(Array.isArray(item.alternatives), 'alternatives must be an array');
   for (const alt of Array.isArray(item.alternatives) ? item.alternatives : []) {
