@@ -1,0 +1,27 @@
+---
+// One page per sin (/killed) and per large enough category (/category/software).
+import BackLink from '../components/BackLink.astro';
+import CaseCard from '../components/CaseCard.astro';
+import Layout from '../layouts/Layout.astro';
+import { groups } from '../lib/groups';
+
+export function getStaticPaths() {
+  return groups.map((group) => ({ params: { group: group.path.slice(1) }, props: group }));
+}
+
+const { headline, title, description, intro, path, items } = Astro.props;
+---
+
+<Layout title={title} description={description} path={path} image="/og/index.png">
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+    <BackLink />
+    <main class="mt-8">
+      <h1 class="text-ink font-serif text-4xl leading-tight font-bold text-balance sm:text-5xl">{headline}</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed">{intro}</p>
+      <p class="text-muted mt-3 font-mono text-sm">{items.length} cases</p>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => <CaseCard item={item} />)}
+      </ul>
+    </main>
+  </div>
+</Layout>

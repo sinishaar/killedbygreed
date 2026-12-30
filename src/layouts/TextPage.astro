@@ -1,0 +1,25 @@
+---
+import BackLink from '../components/BackLink.astro';
+import { SITE_NAME } from '../config.mjs';
+import Layout from './Layout.astro';
+
+interface Props {
+  heading: string;
+  description: string;
+  path: string;
+}
+
+const { heading, description, path } = Astro.props;
+---
+
+<Layout title={`${heading} | ${SITE_NAME}`} description={description} path={path} image="/og/index.png">
+  <div class="mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
+    <BackLink />
+    <main
+      class="border-line bg-card [&_a]:text-ink [&_h2]:text-ink [&_strong]:text-ink mt-8 border p-6 leading-relaxed sm:p-10 [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-10 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-bold [&_li]:mt-2 [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-5"
+    >
+      <h1 class="text-ink font-serif text-4xl leading-tight font-bold sm:text-5xl">{heading}</h1>
+      <slot />
+    </main>
+  </div>
+</Layout>

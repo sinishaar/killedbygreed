@@ -1,0 +1,55 @@
+---
+import { SUBMIT_URL } from '../config.mjs';
+import TextPage from '../layouts/TextPage.astro';
+---
+
+<TextPage
+  heading="About"
+  path="/about"
+  description="What Killed by Greed is, what a case needs before it gets published, how alternatives are chosen, and how to submit a case or a correction."
+>
+  <p>
+    Killed by Greed is an archive of products that were shut down, paywalled, made more expensive, or made worse on
+    purpose. Every case has a date, a source, and somewhere better to go.
+  </p>
+
+  <h2>What gets in</h2>
+  <p><strong>No source, no obituary.</strong> A case needs:</p>
+  <ul>
+    <li>a source anyone can check, such as an official announcement or a news article</li>
+    <li>the date the change took effect</li>
+    <li>the price before and after, if the price changed</li>
+  </ul>
+  <p>
+    Rumors stay out. So do small free projects that close because the maintainer ran out of time or money. That is sad,
+    not greedy.
+  </p>
+
+  <h2>The four sins</h2>
+  <ul>
+    <li><a href="/killed">Killed</a>: shut down or switched off</li>
+    <li><a href="/price-hikes">Price hikes</a>: the same thing for more money</li>
+    <li><a href="/paywalled">Paywalled</a>: it used to be free</li>
+    <li><a href="/enshittified">Enshittified</a>: made worse on purpose</li>
+  </ul>
+
+  <h2>How alternatives are chosen</h2>
+  <p>
+    On merit, not commission. Open-source and community projects come first, followed by products with fair pricing or a
+    one-time purchase.
+  </p>
+  <p>
+    Some links to alternatives may be affiliate links, which means this site may earn a commission if you buy something. That
+    helps keep it running, but it does not decide what gets listed.
+  </p>
+
+  <h2>Submit a case or a correction</h2>
+  <p>
+    Use the <a href={SUBMIT_URL} target="_blank" rel="noopener">GitHub form</a> to submit a new case. You need a free
+    GitHub account.
+  </p>
+  <p>
+    Found a wrong date, a wrong price, or a dead link? Use the same form, name the case in the title, and include a
+    source for the correction.
+  </p>
+</TextPage>

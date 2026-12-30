@@ -1,0 +1,55 @@
+---
+import { SUBMIT_URL } from '../config.mjs';
+import TextPage from '../layouts/TextPage.astro';
+
+/** Change this whenever the text below changes. */
+const UPDATED = '2026-12-31';
+---
+
+<TextPage
+  heading="Privacy"
+  path="/privacy"
+  description="The short privacy policy of Killed by Greed: no accounts, no tracking cookies, basic cookie-free analytics, and a note about external links."
+>
+  <p>The short version: this site does not need to know who you are, so it does not ask.</p>
+
+  <h2>No accounts, no tracking cookies</h2>
+  <p>
+    There is nothing to sign up for. The site does not use cookies to track you, does not show ads, and does not sell
+    data. The search and filters run in your browser, and what you type there is not sent anywhere.
+  </p>
+
+  <h2>Analytics</h2>
+  <p>
+    To see how many people visit, the site uses Cloudflare Web Analytics. It works without cookies and shows totals, such
+    as page views, countries, browsers, and the sites visitors came from.
+  </p>
+
+  <h2>Hosting</h2>
+  <p>
+    The site is hosted by Cloudflare. Like any host, Cloudflare processes technical data such as your IP address to
+    deliver pages and block attacks. See the <a
+      href="https://www.cloudflare.com/privacypolicy/"
+      target="_blank"
+      rel="noopener">Cloudflare privacy policy</a
+    >.
+  </p>
+
+  <h2>Links to other sites</h2>
+  <p>
+    Cases link to sources and alternatives on other sites, which have their own privacy policies. Some links to
+    alternatives may be affiliate links. If you follow one, that site may use cookies to record that you came from here.
+  </p>
+
+  <h2>Submitting a case</h2>
+  <p>
+    Submissions go through GitHub. They are public and show your GitHub username, so leave out anything private.
+  </p>
+
+  <h2>Questions</h2>
+  <p>
+    Ask through a <a href={SUBMIT_URL} target="_blank" rel="noopener">GitHub issue</a>. If this policy changes, this page
+    changes with it.
+  </p>
+  <p class="text-muted text-sm">Last updated: <time datetime={UPDATED} class="font-mono">{UPDATED}</time></p>
+</TextPage>

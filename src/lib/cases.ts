@@ -24,6 +24,8 @@ export interface Case {
   date: string;
   /** Day the case was added to the site. Decides its place in the RSS feed. */
   added?: string;
+  /** Day the case was last edited. */
+  updated?: string;
   priceBefore?: string;
   priceAfter?: string;
   summary: string;
@@ -76,3 +78,6 @@ const today = new Date().toISOString().slice(0, 10);
  * Without an "added" day it uses the case date, but never before the site launched or after the last update.
  */
 export const publishedOn = (item: Case) => [item.added ?? [LAUNCH_DATE, item.date, updated].sort()[1], today].sort()[0];
+
+/** When the page last changed: the day of the last edit, or the day it went live if it was never edited. */
+export const modifiedOn = (item: Case) => [publishedOn(item), item.updated ?? ''].sort()[1];

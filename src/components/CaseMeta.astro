@@ -1,19 +1,31 @@
 ---
 import { SINS, type Case } from '../lib/cases';
+import { categoryPath, sinPath } from '../lib/groups';
 
 interface Props {
   item: Case;
+  /** Link the sin and the category to their pages. */
+  linked?: boolean;
 }
 
-const { item } = Astro.props;
+const { item, linked = false } = Astro.props;
 const sin = SINS[item.sin];
+const categoryHref = linked ? categoryPath(item.category) : undefined;
+const Badge = linked ? 'a' : 'span';
+const Category = categoryHref ? 'a' : 'span';
 ---
 
 <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
-  <span class:list={['border px-2 py-0.5 font-semibold', sin.badge]}>
+  <Badge
+    href={linked ? sinPath(item.sin) : undefined}
+    class:list={['border px-2 py-0.5 font-semibold', sin.badge, linked && 'underline-offset-4 hover:underline']}
+  >
     <span aria-hidden="true">{sin.emoji}</span>
     {sin.label}
-  </span>
-  <span class="text-muted capitalize">{item.category}</span>
+  </Badge>
+  <Category
+    href={categoryHref}
+    class:list={['text-muted capitalize', categoryHref && 'hover:text-ink underline underline-offset-4']}
+  >{item.category}</Category>
   <time datetime={item.date} class="text-muted ml-auto font-mono">{item.date}</time>
 </div>
