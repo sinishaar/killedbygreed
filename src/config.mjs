@@ -14,4 +14,10 @@ export const TAGLINE =
 /** Shown in search results only. Keep it between 120 and 155 characters. */
 export const HOME_DESCRIPTION =
   'An obituary for products killed, paywalled, price-hiked, or enshittified by corporate greed — with open-source and fair-priced alternatives for each.';
+/** Official profiles, shown in the footer and in structured data. */
+export const SOCIALS = [
+  { name: 'X', url: 'https://x.com/killedbygreed_' },
+  { name: 'Bluesky', url: 'https://bsky.app/profile/killedbygreed.com' },
+  { name: 'Facebook', url: 'https://www.facebook.com/killedbygreedcom' },
+];
 export const SUBMIT_URL = `${GITHUB_REPO}/issues/new?template=submit-case.yml`;

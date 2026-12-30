@@ -1,7 +1,7 @@
 ---
 import CaseCard from '../components/CaseCard.astro';
 import Logo from '../components/Logo.astro';
-import { HOME_DESCRIPTION, SITE_NAME, SITE_URL, SUBMIT_URL, TAGLINE } from '../config.mjs';
+import { HOME_DESCRIPTION, SITE_NAME, SITE_URL, SOCIALS, SUBMIT_URL, TAGLINE } from '../config.mjs';
 import { CATEGORIES } from '../data/schema.mjs';
 import Layout from '../layouts/Layout.astro';
 import { cases, lastUpdated, SINS } from '../lib/cases';
@@ -12,6 +12,7 @@ const sins = Object.entries(SINS).map(([id, sin]) => ({
   ...sin,
   count: cases.filter((item) => item.sin === id).length,
 }));
+const home = new URL('/', SITE_URL).href;
 const control = 'border-line bg-card text-ink h-10 border px-3 text-sm';
 ---
 
@@ -20,7 +21,14 @@ const control = 'border-line bg-card text-ink h-10 border px-3 text-sm';
   description={HOME_DESCRIPTION}
   path="/"
   image="/og/index.png"
-  jsonLd={{ '@type': 'WebSite', name: SITE_NAME, url: new URL('/', SITE_URL).href, description: HOME_DESCRIPTION, inLanguage: 'en' }}
+  jsonLd={{
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: home,
+    description: HOME_DESCRIPTION,
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: home, sameAs: SOCIALS.map(({ url }) => url) },
+    inLanguage: 'en',
+  }}
 >
   <header class="mx-auto max-w-7xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14">
     <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
