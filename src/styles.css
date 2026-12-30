@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+/* Code that draws images, where ordinary words would be mistaken for class names. */
+@source not './pages/{og,social}';
+@source not './lib/image-text.ts';
 
 @theme {
   --color-page: #0a0a0d;

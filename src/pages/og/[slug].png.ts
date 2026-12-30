@@ -1,9 +1,9 @@
-// Renders a 1200x630 share image per page at build time, with bundled fonts so the
-// result is identical on every machine.
+// Renders a 1200x630 share image per page at build time.
 import type { APIRoute } from 'astro';
 import sharp from 'sharp';
 import { TAGLINE } from '../../config.mjs';
 import { cases, SINS } from '../../lib/cases';
+import { MONO, renderText, SERIF } from '../../lib/image-text';
 import { logoSvg } from '../../lib/logo';
 
 interface Card {
@@ -15,8 +15,7 @@ interface Card {
 }
 
 const HOME_TITLE = 'KILLED BY GREED';
-const SERIF = { font: 'PT Serif Bold', fontfile: 'src/assets/og/PTSerif-Bold.ttf' };
-const MONO = { font: 'IBM Plex Mono Medium', fontfile: 'src/assets/og/IBMPlexMono-Medium.ttf' };
+const WIDTH = { width: 1040 };
 
 export function getStaticPaths() {
   const home: Card = {
@@ -44,32 +43,13 @@ export function getStaticPaths() {
 /** Keeps the body to four lines so it never runs into the footer. */
 const clip = (text: string) => (text.length <= 240 ? text : `${text.slice(0, 240).replace(/\s+\S*$/, '')}…`);
 
-const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-
-async function text(content: string, face: typeof SERIF, size: number, color: string, width = 1040) {
-  const { data, info } = await sharp({
-    text: {
-      text: `<span foreground="${color}">${escape(content)}</span>`,
-      font: `${face.font} ${size}`,
-      fontfile: face.fontfile,
-      width,
-      rgba: true,
-      dpi: 72,
-      spacing: Math.round(size * 0.35),
-    },
-  })
-    .png()
-    .toBuffer({ resolveWithObject: true });
-  return { input: data, height: info.height };
-}
-
 export const GET: APIRoute<Card> = async ({ props }) => {
   const titleSize = Math.min(104, Math.floor(1040 / (props.title.length * 0.56)));
   const blocks = [
-    { ...(await text(props.label, MONO, 30, props.color)), gap: 44 },
-    { ...(await text(props.title, SERIF, titleSize, '#EDEDF0')), gap: 40 },
-    ...(props.detail ? [{ ...(await text(props.detail, MONO, 40, props.color)), gap: 44 }] : []),
-    { ...(await text(clip(props.body), MONO, 26, '#B6B6C0')), gap: 0 },
+    { ...(await renderText(props.label, MONO, 30, props.color, WIDTH)), gap: 44 },
+    { ...(await renderText(props.title, SERIF, titleSize, '#EDEDF0', WIDTH)), gap: 40 },
+    ...(props.detail ? [{ ...(await renderText(props.detail, MONO, 40, props.color, WIDTH)), gap: 44 }] : []),
+    { ...(await renderText(clip(props.body), MONO, 26, '#B6B6C0', WIDTH)), gap: 0 },
   ];
 
   let top = 80;
@@ -87,7 +67,7 @@ export const GET: APIRoute<Card> = async ({ props }) => {
   if (props.title === HOME_TITLE) {
     layers.push({ input: mark(180, '#EDEDF0'), left: 80, top: 385 });
   } else {
-    const { input } = await text(HOME_TITLE, SERIF, 26, '#8A8A96');
+    const { input } = await renderText(HOME_TITLE, SERIF, 26, '#8A8A96', WIDTH);
     layers.push({ input: mark(40, '#8A8A96'), left: 80, top: 538 }, { input, left: 134, top: 550 });
   }
 
