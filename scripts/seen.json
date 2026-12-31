@@ -62,7 +62,19 @@
     "news.google.com/e3b6529eca7397ba": "2026-12-31",
     "news.google.com/fafb0eb9d504b4b4": "2026-12-31",
     "news.google.com/c707e2597057a0ea": "2026-12-31",
-    "news.google.com/142428c43e8077a3": "2026-12-31"
+    "news.google.com/142428c43e8077a3": "2026-12-31",
+    "news.google.com/7db2ab4704c029e4": "2026-12-31",
+    "news.google.com/0794ac76aa6da90f": "2026-12-31",
+    "news.google.com/84f1935107c4ee91": "2026-12-31",
+    "news.google.com/3370a979fc1fa20d": "2026-12-31",
+    "news.google.com/8c42f5f496de1907": "2026-12-31",
+    "news.google.com/c105c5bcd8e9332b": "2026-12-31",
+    "news.google.com/e2b6734a84e9470a": "2026-12-31",
+    "news.google.com/550f58d99d7dac2e": "2026-12-31",
+    "news.google.com/acfc287b9f5ab285": "2026-12-31",
+    "news.google.com/2375b3d1655b0419": "2026-12-31",
+    "news.google.com/a6fb350e341505b3": "2026-12-31",
+    "news.google.com/dedbd7bc787ec7f6": "2026-12-31"
   },
   "reported": [
     {
@@ -85,6 +97,18 @@
     },
     {
       "name": "SMS Organizer",
+      "sin": "killed",
+      "date": "2026-12-30",
+      "on": "2026-12-31"
+    },
+    {
+      "name": "Cellphone Plans",
+      "sin": "price-hike",
+      "date": "2026-12-31",
+      "on": "2026-12-31"
+    },
+    {
+      "name": "Camera Coach",
       "sin": "killed",
       "date": "2026-12-30",
       "on": "2026-12-31"
