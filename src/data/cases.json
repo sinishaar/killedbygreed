@@ -41,14 +41,14 @@
       {
         "name": "Fossify Messages",
         "tag": "Open Source",
-        "note": "Simple SMS app without ads",
+        "note": "SMS app without ads, exports your messages",
         "url": "https://www.fossify.org/apps/messages/"
       },
       {
-        "name": "QUIK",
+        "name": "SMS Import / Export",
         "tag": "Open Source",
-        "note": "Customizable SMS app for Android",
-        "url": "https://github.com/quik-sms/quik"
+        "note": "Scheduled backups of your texts to a file",
+        "url": "https://github.com/tmo1/sms-ie"
       }
     ]
   },
