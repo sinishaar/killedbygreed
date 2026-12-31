@@ -15,6 +15,7 @@ export default {
   ],
 
   // allPosts: true skips the keyword filter, for feeds that are on-topic by nature.
+  // limit: at most this many headlines per run, newest first.
   feeds: [
     { name: 'The Verge', url: 'https://www.theverge.com/rss/index.xml' },
     { name: 'Ars Technica', url: 'https://feeds.arstechnica.com/arstechnica/index' },
@@ -23,6 +24,27 @@ export default {
     { name: 'PC Gamer', url: 'https://www.pcgamer.com/rss/' },
     // Reddit shut down its RSS feeds in November 2026, so this is the Lemmy community instead.
     { name: 'c/enshittification', url: 'https://lemmy.world/feeds/c/enshittification.xml?sort=New', allPosts: true },
+    // Google News searches. when:3d matches lookbackHours above.
+    {
+      name: 'Google News, Bending Spoons, enshittification',
+      url: 'https://news.google.com/rss/search?q=(%22Bending+Spoons%22+OR+%22enshittification%22)+when:3d&hl=en-US&gl=US&ceid=US:en',
+      limit: 30,
+    },
+    {
+      name: 'Google News, price hikes',
+      url: 'https://news.google.com/rss/search?q=(%22price+hike%22+OR+%22raising+prices%22+OR+%22price+increase%22)+(subscription+OR+plan+OR+streaming+OR+software)+when:3d&hl=en-US&gl=US&ceid=US:en',
+      limit: 30,
+    },
+    {
+      name: 'Google News, shutdowns',
+      url: 'https://news.google.com/rss/search?q=(%22shutting+down%22+OR+%22sunsetting%22+OR+%22discontinuing%22)+(app+OR+service+OR+servers)+when:3d&hl=en-US&gl=US&ceid=US:en',
+      limit: 30,
+    },
+    {
+      name: 'Google News, free plans',
+      url: 'https://news.google.com/rss/search?q=(%22free+tier%22+OR+%22free+plan%22)+(ending+OR+removed+OR+paywall+OR+discontinued)+when:3d&hl=en-US&gl=US&ceid=US:en',
+      limit: 30,
+    },
   ],
 
   // Applied to feed headlines and excerpts before anything is sent to the LLM.

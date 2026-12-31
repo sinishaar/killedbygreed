@@ -1,6 +1,7 @@
 // Greed Radar: collects news, lets an LLM pick real cases, sends them to Telegram.
 // No dependencies. Usage: node scripts/radar.mjs [--dry-run]
 // scripts/admin.mjs reuses fetchNews, analyze and markSeen.
+import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { CATEGORIES, SINS, TAGS, validateCase } from '../src/data/schema.mjs';
@@ -43,8 +44,15 @@ const postJson = (url, body, headers = {}, limits) =>
 
 // ---------------------------------------------------------------- collecting
 
+/** Google News hides the publisher's address behind a link of its own. */
+const isGoogleNews = (url) => url.startsWith('https://news.google.com/');
+
 /** Same article, different tracking parameters: same key. */
 export function urlKey(url) {
+  // Google News links run to 800 characters, so seen.json keeps a short hash of them.
+  if (isGoogleNews(url)) {
+    return `news.google.com/${createHash('sha1').update(url.split('?')[0]).digest('hex').slice(0, 16)}`;
+  }
   try {
     const { hostname, pathname, searchParams } = new URL(url);
     for (const key of [...searchParams.keys()]) {
@@ -83,11 +91,16 @@ export function parseFeed(xml) {
     const html = tag('description', 'summary', 'content');
     // Lemmy link posts: prefer the shared article over the comment thread.
     const article = html.match(/<a href="(https?:[^"]+)">\1<\/a>/)?.[1];
+    const title = plain(tag('title'));
+    // Google News: "Headline - Publisher", and an excerpt that only repeats the headline.
+    const publisher = plain(tag('source'));
+    const repeated = publisher && title.endsWith(` - ${publisher}`);
     return {
-      title: plain(tag('title')),
+      title: repeated ? title.slice(0, -publisher.length - 3) : title,
+      publisher: repeated ? publisher : undefined,
       url: decode(article ?? (tag('link').trim() || atomLink?.[1] || '')),
       time: Date.parse(tag('pubDate', 'published', 'updated')),
-      excerpt: plain(html).slice(0, 400),
+      excerpt: repeated ? '' : plain(html).slice(0, 400),
     };
   });
 }
@@ -113,12 +126,14 @@ async function searchHackerNews(query, since) {
 
 async function readFeed(feed, since) {
   const headers = { 'User-Agent': 'greed-radar/1.0 (RSS reader)' };
-  const items = parseFeed(await (await request(feed.url, { headers })).text());
-  if (!items.length) throw new Error('no items found, is this still an RSS or Atom feed?');
-  return items
+  const xml = await (await request(feed.url, { headers })).text();
+  if (!/<(rss|feed)[\s>]/.test(xml)) throw new Error('this is not an RSS or Atom feed anymore');
+  return parseFeed(xml)
     .filter((item) => item.time >= since)
     .filter((item) => feed.allPosts || config.keywords.test(`${item.title} ${item.excerpt}`))
-    .map((item) => ({ source: feed.name, ...item }));
+    .sort((a, b) => b.time - a.time)
+    .slice(0, feed.limit)
+    .map(({ publisher, ...item }) => ({ source: publisher ? `Google News: ${publisher}` : feed.name, ...item }));
 }
 
 /** Runs every source. A failing source is reported and skipped, unless all of them fail. */
@@ -145,9 +160,10 @@ export function dedupe(items, knownKeys) {
   return items.filter((item) => {
     if (!item.title || !/^https?:\/\//.test(item.url)) return false;
     const keys = [urlKey(item.url), `title:${item.title.toLowerCase()}`];
-    if (keys.some((key) => taken.has(key))) return false;
+    const repeat = keys.some((key) => taken.has(key));
+    // Also for repeats, so a copy of a processed story on another site is recognized by its title.
     keys.forEach((key) => taken.add(key));
-    return true;
+    return !repeat;
   });
 }
 
@@ -228,7 +244,7 @@ The story must be about corporate greed: a well-known company, or a paid product
 
 Always leave out small free, indie, hobby, community or open-source projects that shut down honestly, for example because the maintainer ran out of time or money. That is sad, not greedy. If you do not recognize the company or product and the text does not show that it is widely used, leave it out.
 
-Also leave out rumors, opinion pieces, general discussions, questions, deals, layoffs, and anything already in "alreadyCovered". If several headlines describe the same event, return it once. Most days have zero to three real cases, and an empty list is a good answer.
+Also leave out rumors, opinion pieces, general discussions, questions, deals, layoffs, and anything already in "alreadyCovered". Google News sometimes gives old articles a new date, so leave out anything you know happened long before its publication date. If several headlines describe the same event, return it once and prefer a source other than Google News. Most days have zero to three real cases, and an empty list is a good answer.
 
 Use only facts found in the headline and excerpt. Never guess prices or dates. For alternatives, name one or two well-known, currently available products whose homepage you are sure of, or return an empty list. Put a free or open-source option first, and a fairly priced or one-time purchase second.
 
@@ -329,6 +345,7 @@ export function formatMessage(item) {
     escapeHtml(item.summary),
     '',
     escapeHtml(item.sourceUrl),
+    ...(isGoogleNews(item.sourceUrl) ? ['⚠️ Google News link: open it and put the real article address in sourceUrl.'] : []),
     '',
     `<pre><code class="language-json">${escapeHtml(JSON.stringify(item, null, 2))}</code></pre>`,
   ].join('\n');
