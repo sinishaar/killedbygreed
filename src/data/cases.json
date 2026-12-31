@@ -26,6 +26,86 @@
     ]
   },
   {
+    "slug": "sms-organizer",
+    "name": "SMS Organizer",
+    "company": "Microsoft",
+    "category": "software",
+    "sin": "killed",
+    "date": "2027-01-17",
+    "added": "2026-12-31",
+    "priceBefore": "Free",
+    "priceAfter": "Discontinued",
+    "summary": "Microsoft is shutting down its Android app that sorted spam from real texts, more than two years after the last update. Users learned the date from a banner inside the app.",
+    "sourceUrl": "https://www.androidauthority.com/microsoft-sms-organizer-app-shutdown-date-3743548/",
+    "alternatives": [
+      {
+        "name": "Fossify Messages",
+        "tag": "Open Source",
+        "note": "Simple SMS app without ads",
+        "url": "https://www.fossify.org/apps/messages/"
+      },
+      {
+        "name": "QUIK",
+        "tag": "Open Source",
+        "note": "Customizable SMS app for Android",
+        "url": "https://github.com/quik-sms/quik"
+      }
+    ]
+  },
+  {
+    "slug": "nba-2k25",
+    "name": "NBA 2K25",
+    "company": "2K",
+    "category": "gaming",
+    "sin": "killed",
+    "date": "2026-12-31",
+    "added": "2026-12-31",
+    "priceAfter": "Discontinued",
+    "summary": "2K switched off the servers 28 months after launch, and MyCareer went with them, even though you play it alone. MyTeam is gone too, but NBA 2K27 is happy to sell you both again.",
+    "sourceUrl": "https://www.dexerto.com/nba-2k/nba-2k25-is-shutting-down-its-single-player-mode-just-two-years-after-launch-3416157/",
+    "alternatives": [
+      {
+        "name": "Basketball GM",
+        "tag": "Fair Pricing",
+        "note": "Free single-player basketball manager in your browser",
+        "url": "https://play.basketball-gm.com"
+      },
+      {
+        "name": "Hoop Land",
+        "tag": "One-Time Buy",
+        "note": "Retro basketball with single-player and couch co-op",
+        "url": "https://store.steampowered.com/app/2453660/Hoop_Land/"
+      }
+    ]
+  },
+  {
+    "slug": "youtube-tv",
+    "name": "YouTube TV",
+    "company": "Google",
+    "category": "streaming",
+    "sin": "price-hike",
+    "date": "2026-12-03",
+    "added": "2026-12-31",
+    "priceBefore": "$82.99/mo",
+    "priceAfter": "$89.99/mo",
+    "summary": "YouTube TV launched in 2017 at $35 a month as the cheap way out of cable. The base plan now costs $89.99, and existing subscribers start paying it from January 6, 2027.",
+    "sourceUrl": "https://www.macobserver.com/news/youtube-tv-raises-subscription-price-to-89-99-per-month/",
+    "alternatives": [
+      {
+        "name": "Jellyfin",
+        "tag": "Open Source",
+        "note": "Free live TV and DVR with a tuner",
+        "url": "https://jellyfin.org"
+      },
+      {
+        "name": "Tablo",
+        "tag": "One-Time Buy",
+        "note": "Antenna DVR with no subscription or fees",
+        "url": "https://www.tablotv.com"
+      }
+    ]
+  },
+  {
     "slug": "disney-plus-premium",
     "name": "Disney+ Premium",
     "company": "Disney",
