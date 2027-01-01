@@ -10,6 +10,7 @@ import config from './radar.config.mjs';
 const CASES_FILE = new URL('../src/data/cases.json', import.meta.url);
 const SEEN_FILE = new URL('./seen.json', import.meta.url);
 const SEEN_DAYS = 30;
+const REPEAT_DAYS = 90;
 const DAY = 86_400_000;
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -244,9 +245,11 @@ The story must be about corporate greed: a well-known company, or a paid product
 
 Always leave out small free, indie, hobby, community or open-source projects that shut down honestly, for example because the maintainer ran out of time or money. That is sad, not greedy. If you do not recognize the company or product and the text does not show that it is widely used, leave it out.
 
-Also leave out rumors, opinion pieces, general discussions, questions, deals, layoffs, fuel, food, cars, transport, public services, sports, prices of components such as memory chips, and any event already in "alreadyCovered". A new price hike of a covered product is a new event. Google News sometimes gives old articles a new date, so leave out anything you know happened long before its publication date. If several headlines describe the same event, return it once and prefer a source other than Google News.
+Also leave out rumors, opinion pieces, general discussions, questions, deals, layoffs, fuel, food, cars, transport, public services, sports, prices of components such as memory chips, and any event already in "alreadyCovered". More headlines about a covered event are not news, even with a slightly different date. A covered product counts again only for a clearly separate, later change. Google News sometimes gives old articles a new date, so leave out anything you know happened long before its publication date. If several headlines describe the same event, return it once and prefer a source other than Google News.
 
 Many headlines have no excerpt. A clear headline is enough: if it plainly says that a well-known product costs more, is shutting down or loses its free version, return the case, even when the price or the exact date is missing. An editor checks every case before it is published, so include a story that clearly fits instead of leaving it out for lack of detail. Expect zero to five cases, and return an empty list only when nothing fits.
+
+Use the specific product name, including the company if the name alone is vague: "Verizon unlimited plans", not "Cellphone Plans".
 
 Use only facts found in the headline and excerpt. Never guess prices or dates: leave out unknown prices, and use the publication date when the effective date is not stated. For alternatives, name one or two well-known, currently available products whose homepage you are sure of, or return an empty list. Put a free or open-source option first, and a fairly priced or one-time purchase second.
 
@@ -289,6 +292,24 @@ async function askGemini(prompt) {
 const slugify = (value) =>
   value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+const nameWords = (name) =>
+  slugify(name).split('-').filter((word) => !/^(app|plans?|service|streaming|subscription)$/.test(word));
+
+/** "Camera Coach" and "Pixel Camera Coach" are the same product. One-word names must match exactly. */
+function isSameName(a, b) {
+  const [short, long] = [nameWords(a), nameWords(b)].sort((x, y) => x.length - y.length);
+  return short.join() === long.join() || (short.length > 1 && short.every((word) => long.includes(word)));
+}
+
+/** True when the same product was already covered for the same sin within about three months. */
+export const isRepeat = (item, covered) =>
+  covered.some(
+    ({ name, sin, date }) =>
+      sin === item.sin &&
+      isSameName(name, item.name) &&
+      Math.abs(Date.parse(date) - Date.parse(item.date)) <= REPEAT_DAYS * DAY,
+  );
+
 /** Turns model output into entries that match cases.json exactly; drops invalid ones. */
 export function toCases(found, items, takenSlugs) {
   const slugs = new Set(takenSlugs);
@@ -323,15 +344,22 @@ export const getLlm = () => (process.env.ANTHROPIC_API_KEY ? askClaude : process
 export async function analyze(items) {
   if (!items.length) return [];
   const [cases, seen] = await Promise.all([readJson(CASES_FILE), readJson(SEEN_FILE)]);
+  const covered = [...cases, ...seen.reported];
   const prompt = JSON.stringify({
     today: today(),
-    alreadyCovered: [...cases, ...seen.reported].map(({ name, sin, date }) => `${name}, ${sin}, ${date}`),
+    alreadyCovered: covered.map(({ name, sin, date }) => `${name}, ${sin}, ${date}`),
     headlines: items.map(({ source, title, time, excerpt }, id) => ({
       id, source, title, published: new Date(time).toISOString().slice(0, 10), excerpt,
     })),
   });
   const answer = JSON.parse(await getLlm()(prompt));
-  return toCases(answer.cases, items, cases.map((item) => item.slug));
+  // The model sometimes returns covered cases anyway, so check again here.
+  const fresh = answer.cases.filter((item) => {
+    const repeat = isRepeat(item, covered);
+    if (repeat) console.log(`  Skipped "${item.name}": already covered`);
+    return !repeat;
+  });
+  return toCases(fresh, items, cases.map((item) => item.slug));
 }
 
 // ------------------------------------------------------------------ Telegram
