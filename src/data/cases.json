@@ -26,6 +26,26 @@
     ]
   },
   {
+    "slug": "pixel-camera-coach",
+    "name": "Pixel Camera Coach",
+    "company": "Google",
+    "category": "software",
+    "sin": "killed",
+    "date": "2027-01-31",
+    "added": "2027-01-01",
+    "priceAfter": "Discontinued",
+    "summary": "Google launched its AI photography tutor as a new feature of the Pixel 10 in 2025. It is now removing it from the Pixel 10 and Pixel 11, saying it \"saw limited use\".",
+    "sourceUrl": "https://9to5google.com/2026/12/29/pixel-10-11-camera-coach/",
+    "alternatives": [
+      {
+        "name": "Open Camera",
+        "tag": "Open Source",
+        "note": "Full manual controls and automatic leveling",
+        "url": "https://opencamera.org.uk"
+      }
+    ]
+  },
+  {
     "slug": "sms-organizer",
     "name": "SMS Organizer",
     "company": "Microsoft",
@@ -49,6 +69,33 @@
         "tag": "Open Source",
         "note": "Scheduled backups of your texts to a file",
         "url": "https://github.com/tmo1/sms-ie"
+      }
+    ]
+  },
+  {
+    "slug": "verizon-legacy-unlimited-plans",
+    "name": "Verizon Legacy Unlimited Plans",
+    "company": "Verizon",
+    "category": "other",
+    "sin": "price-hike",
+    "date": "2027-01-07",
+    "added": "2027-01-01",
+    "priceAfter": "+$1 or $5/mo per line",
+    "summary": "Verizon is raising the price of 11 older unlimited plans it no longer sells. For a family of four on one of the $5 plans, loyalty now costs an extra $240 a year.",
+    "details": "The new prices start with the January 7, 2027 bill. Depending on the plan, each line costs $1 or $5 more a month, before taxes and fees. Only people who kept an older plan are affected, while Verizon's current plans stay at the same price. It has been here before: in early 2024, several older unlimited plans went up by $4 a line. Verizon says the money helps improve its network, and adds that partner content such as Disney and Apple has become more expensive.\n\nIn return, the affected plans get more hotspot data, 50 GB or 100 GB, whether the customer needs it or not. Existing perks and discounts stay, as long as you stay. Leaving for a current plan can mean giving up bundled extras such as the Disney bundle or Apple Music. It does not buy safety either, because Verizon's three-year price guarantee covers only customers who enrolled in the newer plans before June 16, 2026. So the choice is to pay more for the old plan, or start over on a new one with no promise about the price.",
+    "sourceUrl": "https://www.ubergizmo.com/2026/12/verizon-older-unlimited-price-hike/",
+    "alternatives": [
+      {
+        "name": "US Mobile",
+        "tag": "Fair Pricing",
+        "note": "Prepaid plans on all three big networks",
+        "url": "https://www.usmobile.com"
+      },
+      {
+        "name": "Tello",
+        "tag": "Fair Pricing",
+        "note": "Build your own plan, no contract",
+        "url": "https://tello.com"
       }
     ]
   },
