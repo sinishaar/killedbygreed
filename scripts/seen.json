@@ -104,7 +104,15 @@
     "news.google.com/672b4c7d2544b28d": "2027-01-01",
     "news.google.com/61c4b5c275c90b03": "2027-01-01",
     "news.google.com/1ee27fd5e7a5b70b": "2027-01-01",
-    "news.google.com/73a8755f3894da6b": "2027-01-01"
+    "news.google.com/73a8755f3894da6b": "2027-01-01",
+    "9to5google.com/2027/01/01/plaud-says-data-breach-compromised-user-recordings-and-ai-transcripts": "2027-01-01",
+    "news.google.com/7e004e8928bb6de5": "2027-01-01",
+    "news.google.com/878e07ca6500ccd0": "2027-01-01",
+    "news.google.com/2739b2e6f16cf810": "2027-01-01",
+    "news.google.com/aed10c3b02b055d6": "2027-01-01",
+    "news.google.com/846e2fe6804b0f5e": "2027-01-01",
+    "news.google.com/754db4c37d0e06f7": "2027-01-01",
+    "news.google.com/2d18a4b4b7f752a7": "2027-01-01"
   },
   "reported": [
     {
@@ -159,6 +167,12 @@
       "name": "Terminull Brigade",
       "sin": "killed",
       "date": "2027-03-30",
+      "on": "2027-01-01"
+    },
+    {
+      "name": "MyAEW Streaming Service",
+      "sin": "price-hike",
+      "date": "2027-02-01",
       "on": "2027-01-01"
     }
   ]
