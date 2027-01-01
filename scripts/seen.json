@@ -74,7 +74,37 @@
     "news.google.com/acfc287b9f5ab285": "2026-12-31",
     "news.google.com/2375b3d1655b0419": "2026-12-31",
     "news.google.com/a6fb350e341505b3": "2026-12-31",
-    "news.google.com/dedbd7bc787ec7f6": "2026-12-31"
+    "news.google.com/dedbd7bc787ec7f6": "2026-12-31",
+    "techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it": "2027-01-01",
+    "news.google.com/1acd772c7ad0a8e8": "2027-01-01",
+    "news.google.com/2bb1a9dae6cf84a3": "2027-01-01",
+    "news.google.com/9688b8aed2284bc7": "2027-01-01",
+    "news.google.com/5ae99b0e7663624b": "2027-01-01",
+    "news.google.com/17671e67e6cc2d3d": "2027-01-01",
+    "news.google.com/ae9f312efce682f8": "2027-01-01",
+    "news.google.com/c2e2ebc51d3d57c6": "2027-01-01",
+    "news.google.com/b00b265978587170": "2027-01-01",
+    "news.google.com/416933a534e57350": "2027-01-01",
+    "news.google.com/f507b18e6b0b5d2f": "2027-01-01",
+    "news.google.com/0352a152bfff1fa6": "2027-01-01",
+    "news.google.com/2eb2a2ff4140dd63": "2027-01-01",
+    "news.google.com/63064bf0f53143f6": "2027-01-01",
+    "news.google.com/8df7417f7ca6dd18": "2027-01-01",
+    "news.google.com/93a99be8b8ada551": "2027-01-01",
+    "news.google.com/215bc6378e60cac4": "2027-01-01",
+    "news.google.com/6a0e832b7b918717": "2027-01-01",
+    "news.google.com/67a2f3e6cc1e2d79": "2027-01-01",
+    "news.google.com/39a97c7df1754a16": "2027-01-01",
+    "news.google.com/0c1a8272290b61f8": "2027-01-01",
+    "news.google.com/774b6771b7258ac5": "2027-01-01",
+    "news.google.com/f860ee069faa9504": "2027-01-01",
+    "news.google.com/6305f0a5df2427ad": "2027-01-01",
+    "news.google.com/0643ee599beb6153": "2027-01-01",
+    "news.google.com/dbae80c21e068d2b": "2027-01-01",
+    "news.google.com/672b4c7d2544b28d": "2027-01-01",
+    "news.google.com/61c4b5c275c90b03": "2027-01-01",
+    "news.google.com/1ee27fd5e7a5b70b": "2027-01-01",
+    "news.google.com/73a8755f3894da6b": "2027-01-01"
   },
   "reported": [
     {
@@ -112,6 +142,24 @@
       "sin": "killed",
       "date": "2026-12-30",
       "on": "2026-12-31"
+    },
+    {
+      "name": "YouTube TV",
+      "sin": "price-hike",
+      "date": "2027-01-01",
+      "on": "2027-01-01"
+    },
+    {
+      "name": "MyAEW Streaming Service",
+      "sin": "price-hike",
+      "date": "2027-02-01",
+      "on": "2027-01-01"
+    },
+    {
+      "name": "Terminull Brigade",
+      "sin": "killed",
+      "date": "2027-03-30",
+      "on": "2027-01-01"
     }
   ]
 }
