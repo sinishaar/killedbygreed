@@ -112,7 +112,24 @@
     "news.google.com/aed10c3b02b055d6": "2027-01-01",
     "news.google.com/846e2fe6804b0f5e": "2027-01-01",
     "news.google.com/754db4c37d0e06f7": "2027-01-01",
-    "news.google.com/2d18a4b4b7f752a7": "2027-01-01"
+    "news.google.com/2d18a4b4b7f752a7": "2027-01-01",
+    "news.ycombinator.com/item?id=51150413": "2027-01-02",
+    "theverge.com/tech/1063999/google-pixel-11-price-hike": "2027-01-02",
+    "9to5google.com/2027/01/01/google-raises-pixel-11-prices-to-start-2027": "2027-01-02",
+    "news.google.com/d0ce91ee31f47b90": "2027-01-02",
+    "news.google.com/298250848cc6c1f5": "2027-01-02",
+    "news.google.com/2204200763f3c1ce": "2027-01-02",
+    "news.google.com/2d2f603ef5d6c782": "2027-01-02",
+    "news.google.com/8184277be49f6121": "2027-01-02",
+    "news.google.com/20592aabff8a55fb": "2027-01-02",
+    "news.google.com/84c0b96ce22dc82d": "2027-01-02",
+    "news.google.com/cb3a8c88374c6c61": "2027-01-02",
+    "news.google.com/c25a62bbd21da07a": "2027-01-02",
+    "news.google.com/f8cb24459428ba1f": "2027-01-02",
+    "news.google.com/d7b255c19e152c7e": "2027-01-02",
+    "news.google.com/a4b599b554026488": "2027-01-02",
+    "news.google.com/c001d403c1d3476c": "2027-01-02",
+    "news.google.com/2ebdbdb5715c2d44": "2027-01-02"
   },
   "reported": [
     {
@@ -174,6 +191,24 @@
       "sin": "price-hike",
       "date": "2027-02-01",
       "on": "2027-01-01"
+    },
+    {
+      "name": "Travis CI",
+      "sin": "killed",
+      "date": "2027-07-01",
+      "on": "2027-01-02"
+    },
+    {
+      "name": "Google Pixel 11",
+      "sin": "price-hike",
+      "date": "2027-01-01",
+      "on": "2027-01-02"
+    },
+    {
+      "name": "JioChat and JioSafe",
+      "sin": "killed",
+      "date": "2027-03-31",
+      "on": "2027-01-02"
     }
   ]
 }
